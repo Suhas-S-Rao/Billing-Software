@@ -198,7 +198,7 @@ export type PrintSettings = {
 }
 
 export type CompanySettings = {
-    companyName: string
+    name: string
     address: string
     phone: string
     email?: string

@@ -30,7 +30,7 @@ const logoPositions = [
 type paperSize = { id: string, value: string };
 
 const Settings = () => {
-    const { printSettings, companySettings } = useData();
+    const { printSettings, companySettings, refreshCompanySettings, refreshPrintSettings } = useData();
     const [paperSizes, setPaperSizes] = useState<paperSize[]>([]);
     const [selectedPrintSetting, setSelectedPrintSetting] = useState<PrintSettings | undefined>();
     const [companySettingsData, setCompanySettingsData] = useState<CompanySettings | undefined>()
@@ -41,7 +41,11 @@ const Settings = () => {
                 value: printSet.paperSize
             }))
         );
-        setSelectedPrintSetting(printSettings[0]);
+        setSelectedPrintSetting(prev => {
+            if (!prev) return printSettings[0];
+
+            return printSettings.find(p => p.paperSize === prev.paperSize) || printSettings[0];
+        });
         setCompanySettingsData(companySettings);
     }, [printSettings, companySettings]);
 
@@ -55,9 +59,10 @@ const Settings = () => {
         });
     };
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         if (companySettingsData) {
-            api.updateCompanySettings(companySettingsData)
+            await api.updateCompanySettings(companySettingsData);
+            await refreshCompanySettings();
         }
     };
 
@@ -76,19 +81,31 @@ const Settings = () => {
             });
         }
     };
-    const handleLogoChange = (file: File | undefined) => {
-        if (!file) return;
 
-    };
-    const handleSignatureChange = (file: File | undefined) => {
+    const handleUpload = async (file: File | undefined, name: string, type: "company" | "print") => {
         if (!file) return;
-
+        const fileName = await api.uploadImage(file, name);
+        if (type === "company" && companySettingsData) {
+            await api.updateCompanySettings({
+                ...companySettingsData,
+                logo: fileName
+            }).then(() => refreshCompanySettings());
+        }
+        if (type === "print" && selectedPrintSetting) {
+            await api.updatePrintSettings({
+                ...selectedPrintSetting,
+                signature: fileName
+            }).then(() => refreshPrintSettings());
+        }
     };
-    const savePrintSettings = () => {
+
+    const savePrintSettings = async () => {
         if (selectedPrintSetting) {
-            api.updatePrintSettings(selectedPrintSetting);
+            await api.updatePrintSettings(selectedPrintSetting);
+            await refreshPrintSettings();
         }
     }
+
     return (
         <> {companySettingsData && selectedPrintSetting &&
             <>
@@ -97,7 +114,7 @@ const Settings = () => {
                         <div className="bg-white rounded-lg border border-gray-200">
                             <SectionHeader header="Company Details" />
                             <form className="p-6 space-y-4">
-                                <TextInput label="Company Name" required={true} value={companySettingsData.companyName} onChange={(value) => handleChange("companyName", value)} />
+                                <TextInput label="Company Name" required={true} value={companySettingsData.name} onChange={(value) => handleChange("name", value)} />
                                 <TextAreaInput label="Address" required={true} value={companySettingsData.address} onChange={(value) => handleChange("address", value)} />
                                 <div className="grid grid-cols-2 gap-4">
                                     <TextInput label="Phone" required={true} value={companySettingsData.phone} onChange={(value) => handleChange("phone", value)} type="tel" />
@@ -105,10 +122,18 @@ const Settings = () => {
                                     <TextInput label="GSTIN" value={companySettingsData.gstin} onChange={(value) => handleChange("gstin", value)} />
                                     <TextInput label="PAN" value={companySettingsData.pan} onChange={(value) => handleChange("pan", value)} />
                                 </div>
-                                <UploadImage label="Company Logo" onChange={(file) => handleLogoChange(file)} buttonLabel="Upload Logo" previewSize="h-36" preview={companySettingsData.logo} />
-                                <button className={classes.primaryButton} onClick={handleSubmit}>
-                                    Save Changes
-                                </button>
+                                <UploadImage
+                                    label="Company Logo"
+                                    onChange={(file) => {
+                                        if (!file) return;
+                                        const ext = file.name.split(".").pop();
+                                        handleUpload(file, `company-logo.${ext}`, "company");
+                                    }}
+                                    buttonLabel="Upload Logo"
+                                    previewSize="h-36"
+                                    preview={companySettingsData.logo}
+                                />
+                                <button type="button" onClick={handleSubmit} className={classes.primaryButton} >Save Changes</button>
                             </form>
                         </div>
                     </div>
@@ -171,7 +196,17 @@ const Settings = () => {
                                 <CheckboxInput label="Show Footer" id="showFooter" value={selectedPrintSetting.showFooter} onChange={(value) => updatePrint("showFooter", value)} />
                                 <TextInput label="Footer message" value={selectedPrintSetting.footerText} onChange={(value) => updatePrint("footerText", value)} disabled={!selectedPrintSetting.showFooter} />
                                 <CheckboxInput label="Show Signature" id="showSignature" value={selectedPrintSetting.showSignature} onChange={(value) => updatePrint("showSignature", value)} disabled={!selectedPrintSetting.showFooter} />
-                                <UploadImage label="Signature" onChange={(file) => handleSignatureChange(file)} buttonLabel="Upload Signature" previewSize="h-36" preview={selectedPrintSetting.signature} disabled={!selectedPrintSetting.showFooter || !selectedPrintSetting.showSignature} />
+                                <UploadImage
+                                    label="Signature"
+                                    onChange={(file) => {
+                                        if (!file) return;
+                                        const ext = file.name.split(".").pop();
+                                        handleUpload(file, `${selectedPrintSetting.paperSize}-signature.${ext}`, "print");
+                                    }}
+                                    buttonLabel="Upload Signature" previewSize="h-36"
+                                    preview={selectedPrintSetting.signature}
+                                    disabled={!selectedPrintSetting.showFooter || !selectedPrintSetting.showSignature}
+                                />
                                 <CheckboxInput label="Show Page Number" id="showPageNumber" value={selectedPrintSetting.showPageNumber} onChange={(value) => updatePrint("showPageNumber", value)} disabled={!selectedPrintSetting.showFooter} />
                             </div>
                             <button className={classes.primaryButton} onClick={() => savePrintSettings()}>

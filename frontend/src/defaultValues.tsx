@@ -1,4 +1,4 @@
-import type { ClientData, CompanySettings, InvoiceData, InvoiceItem, PrintSettings, ServiceData } from "./types";
+import type { ClientData, InvoiceData, InvoiceItem, ServiceData } from "./types";
 
 export const defaultClientData: ClientData = {
     id: "",
@@ -47,42 +47,4 @@ export const defaultInvoiceData: InvoiceData = {
     status: "Draft",
     payments: undefined,
     notes: ""
-};
-
-export const defaultSettings: CompanySettings = {
-    companyName: "Auditor Billing Solutions",
-    address: "123 Business Street, Mumbai, Maharashtra 400001",
-    phone: "+91 98765 43210",
-    email: "info@auditorbilling.com",
-    gstin: "27XXXXX1234X1ZX",
-    pan: "XXXXX1234X",
-    logo: "./vite.svg"    
-};
-
-export const defaultPrintSettings: PrintSettings = {
-    id:"",
-    paperSize: "A4",
-    paperWidth:210,
-    paperHeight:297,
-    marginTop: 10,
-    marginBottom: 10,
-    marginLeft: 10,
-    marginRight: 10,
-    showHeader: true,
-    showAddress: true,
-    showPhone: true,
-    showEmail: true,
-    showLogo: true,
-    logoSize: "Small",
-    logoPosition: "Left",
-    titlePosition: "Center",
-    showClientDetails: true,
-    showClientAddress: true,
-    showClientPhone: true,
-    showClientEmail: true,
-    showFooter: true,
-    footerText: "",
-    showSignature: false,
-    signature: "",
-    showPageNumber: true
 };

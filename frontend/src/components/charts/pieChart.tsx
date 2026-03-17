@@ -2,6 +2,7 @@ import type { ChartOptions } from "chart.js";
 import { Pie } from "react-chartjs-2";
 import { chartColors } from "../../constants";
 import type { PieChartProps } from "../../types";
+import { numberFormat } from "../../helper";
 
 const PieChart = ({ datasets, valueType = "number" }: PieChartProps) => {
     const chartData = {
@@ -38,7 +39,7 @@ const PieChart = ({ datasets, valueType = "number" }: PieChartProps) => {
                 callbacks: {
                     label: (context) => {
                         const value = context.raw as number;
-                        return valueType === "rupees" ? `₹ ${value.toLocaleString("en-IN")}` : value.toLocaleString("en-IN");
+                        return valueType === "rupees" ? `₹${numberFormat(value)}` : numberFormat(value);
                     }
                 }
             }

@@ -15,6 +15,7 @@ const TextInput = ({ label, required, onChange, value, disabled, placeholder, ty
                 type={type}
                 className={classes.input}
                 disabled={disabled}
+                title={value}
             />
         </div>
     );

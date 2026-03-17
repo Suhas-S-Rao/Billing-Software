@@ -14,12 +14,14 @@ const Clients = () => {
     const [readonly, setReadonly] = useState<boolean>(false);
     const { clients, refreshClients } = useData();
 
-    const onSave = (clientData: ClientData) => {
+    const onSave = async (clientData: ClientData) => {
         if (!clientData.id) {
-            api.createClient(clientData).then(() => refreshClients());
+            await api.createClient(clientData);
+            await refreshClients();
         }
         else {
-            api.updateClient(clientData).then(() => refreshClients());
+            await api.updateClient(clientData);
+            await refreshClients();
         }
     };
 

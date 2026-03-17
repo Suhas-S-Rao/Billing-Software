@@ -5,6 +5,7 @@ import ServiceModal from "../modals/service";
 import type { ServiceData, Status } from "../types";
 import { api } from "../api/api";
 import { classes } from "../constants";
+import { numberFormat } from "../helper";
 
 const Services = () => {
     const [isServiceModalOpen, setIsServiceModalOpen] = useState(false);
@@ -14,12 +15,14 @@ const Services = () => {
     const [readonly, setReadonly] = useState(false);
     const { services, refreshServices } = useData();
 
-    const onSave = (serviceData: ServiceData) => {
+    const onSave = async (serviceData: ServiceData) => {
         if (!serviceData.id) {
-            api.createService(serviceData).then(() => refreshServices());
+            await api.createService(serviceData);
+            await refreshServices();
         }
         else {
-            api.updateService(serviceData).then(() => refreshServices());
+            await api.updateService(serviceData);
+            await refreshServices();
         }
     };
 
@@ -74,7 +77,7 @@ const Services = () => {
                                             {service.description || "-"}
                                         </td>
                                         <td className="px-6 py-4 text-center font-medium text-gray-700">
-                                            ₹ {service.price}
+                                            ₹{numberFormat(service.price)}
                                         </td>
                                         <td className="px-6 py-4 text-center">
                                             <span

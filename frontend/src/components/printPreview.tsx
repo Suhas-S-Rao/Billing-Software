@@ -1,6 +1,6 @@
 import { classes } from "../constants";
 import type { CompanySettings, PrintSettings } from "../types";
-import { numberToWords } from "../helper";
+import { numberFormat, numberToWords } from "../helper";
 import { useData } from "../context/dataContext";
 type PrintPreviewProp = {
     printSettings: PrintSettings
@@ -35,13 +35,13 @@ const PrintPreview = ({ printSettings, companySettings }: PrintPreviewProp) => {
                     <>
                         <div className={`flex gap-5 items-center justify-${printSettings.titlePosition.toLowerCase()} mb-5 w-full max-h-max`}>
                             {printSettings.showLogo && printSettings.logoPosition !== "Right" &&
-                                <img src={companySettings.logo} className={`${logoSizeClass[printSettings.logoSize]} shrink-0 object-contain`} />
+                                <img src={`${companySettings.logo}?v=${Date.now()}`} className={`${logoSizeClass[printSettings.logoSize]} shrink-0 object-contain`} />
                             }
                             {(printSettings.logoPosition === "Right" && printSettings.titlePosition === "Center" && printSettings.showLogo) &&
                                 <div className={`${logoSizeClass[printSettings.logoSize]} shrink-0`}></div>
                             }
                             <div className={`${alignment} w-full`}>
-                                <h1 className="text-xl font-bold mb-1">{companySettings.companyName}</h1>
+                                <h1 className="text-xl font-bold mb-1">{companySettings.name}</h1>
                                 {printSettings.showAddress &&
                                     <p className="text-sm text-gray-600 whitespace-pre-line mb-1">{companySettings.address}</p>
                                 }
@@ -67,7 +67,7 @@ const PrintPreview = ({ printSettings, companySettings }: PrintPreviewProp) => {
                                 <div className={`${logoSizeClass[printSettings.logoSize]} shrink-0`}></div>
                             }
                             {printSettings.showLogo && printSettings.logoPosition === "Right" &&
-                                <img src={companySettings.logo} className={`${logoSizeClass[printSettings.logoSize]} shrink-0 object-contain`} />
+                                <img src={`${companySettings.logo}?v=${Date.now()}`} className={`${logoSizeClass[printSettings.logoSize]} shrink-0 object-contain`} />
                             }
                         </div>
                         <div className="h-px w-full bg-gray-400 my-2"></div>
@@ -168,13 +168,13 @@ const PrintPreview = ({ printSettings, companySettings }: PrintPreviewProp) => {
                         <span className="text-right">₹1,000</span>
 
                         <span className="font-semibold text-lg">Total</span>
-                        <span className="text-right font-semibold text-lg">₹{(1111111111).toLocaleString("en-IN")}</span>
+                        <span className="text-right font-semibold text-lg">₹{numberFormat(1111111111)}</span>
                     </div>
                 </div>
                 {printSettings.showSignature &&
                     <div className="h-10 flex justify-between my-10">
                         <p>{numberToWords(19060.01)}</p>
-                        <img src={printSettings.signature} className="w-[25%] shrink-0 object-contain" />
+                        <img src={`${printSettings.signature}?v=${Date.now()}`} className="w-[25%] shrink-0 object-contain" />
                     </div>
                 }
                 {printSettings.showFooter &&

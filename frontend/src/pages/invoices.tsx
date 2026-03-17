@@ -3,6 +3,7 @@ import { classes, invoicesTemp } from "../constants";
 import InvoiceModal from "../modals/invoice";
 import type { InvoiceData } from "../types";
 import { useData } from "../context/dataContext";
+import { numberFormat } from "../helper";
 
 const Invoices = () => {
     const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
@@ -92,10 +93,10 @@ const Invoices = () => {
                                             </span>
                                         </td>
                                         <td className="px-6 py-4text-gray-600 text-center">
-                                            {invoice.total}
+                                            ₹{numberFormat(invoice.total)}
                                         </td>
                                         <td className="px-6 py-4text-gray-600 text-center">
-                                            {invoice.balance}
+                                            ₹{numberFormat(invoice.balance)}
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex justify-center gap-2 items-center">

@@ -1,6 +1,6 @@
 import type { ClientData, CompanySettings, PrintSettings, ServiceData } from "../types";
 
-const BASE_URL = "http://localhost:5000";
+export const BASE_URL = "http://localhost:5000";
 
 export const api = {
     getClients: async () => {
@@ -87,5 +87,32 @@ export const api = {
             body: JSON.stringify(data)
         });
         return res.json();
+    },
+
+    uploadImage: async (file: File, fileName?: string) => {
+        const reader = new FileReader();
+        return new Promise<string>((resolve, reject) => {
+            reader.onload = async () => {
+                try {
+                    const res = await fetch(`${BASE_URL}/upload`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            fileName: fileName || file.name,
+                            fileData: reader.result
+                        })
+                    });
+                    const data = await res.json();
+                    resolve(data.fileName);
+                } 
+                catch (err) {
+                    reject(err);
+                }
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
     },
 };

@@ -2,6 +2,7 @@ import type { ChartOptions } from "chart.js";
 import { Bar } from "react-chartjs-2";
 import { chartColors } from "../../constants";
 import type { BarChartProps } from "../../types";
+import { numberFormat } from "../../helper";
 
 const BarChart = ({ datasets, stacked = false, valueType = "number" }: BarChartProps) => {
 
@@ -41,8 +42,8 @@ const BarChart = ({ datasets, stacked = false, valueType = "number" }: BarChartP
                         const value = context.raw as number;
 
                         return valueType === "rupees"
-                            ? `₹ ${value.toLocaleString("en-IN")}`
-                            : value.toLocaleString("en-IN");
+                            ? `₹${numberFormat(value)}`
+                            : numberFormat(value);
                     }
                 }
             }
@@ -65,8 +66,8 @@ const BarChart = ({ datasets, stacked = false, valueType = "number" }: BarChartP
                     callback: (value) => {
                         const num = Number(value);
                         return valueType === "rupees"
-                            ? `₹ ${num.toLocaleString("en-IN")}`
-                            : num.toLocaleString("en-IN");
+                            ? `₹${numberFormat(num)}`
+                            : numberFormat(num);
                     },
                     color: "#000000"
                 }
