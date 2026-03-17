@@ -61,9 +61,12 @@ const Services = () => {
                             <tr>
                                 <th className={`${classes.columnHeader} w-[20%]`}>Service Name</th>
                                 <th className={`${classes.columnHeader} w-[20%]`}>Description</th>
-                                <th className={`${classes.columnHeader} w-[20%]`}>Price</th>
-                                <th className={`${classes.columnHeader} w-[20%]`}>Status</th>
-                                <th className={`${classes.columnHeader} w-[20%]`}>Actions</th>
+                                <th className={`${classes.columnHeader} w-[10%]`}>Price</th>
+                                <th className={`${classes.columnHeader} w-[10%]`}>SGST %</th>
+                                <th className={`${classes.columnHeader} w-[10%]`}>CGST %</th>
+                                <th className={`${classes.columnHeader} w-[10%]`}>IGST %</th>
+                                <th className={`${classes.columnHeader} w-[10%]`}>Status</th>
+                                <th className={`${classes.columnHeader} w-[10%]`}>Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100">
@@ -79,6 +82,15 @@ const Services = () => {
                                         <td className="px-6 py-4 text-center font-medium text-gray-700">
                                             ₹{numberFormat(service.price)}
                                         </td>
+                                        <td className="px-6 py-4 text-center font-medium text-gray-700">
+                                            {numberFormat(service.sgst)} %
+                                        </td>
+                                        <td className="px-6 py-4 text-center font-medium text-gray-700">
+                                            {numberFormat(service.cgst)} %
+                                        </td>
+                                        <td className="px-6 py-4 text-center font-medium text-gray-700">
+                                            {numberFormat(service.igst)} %
+                                        </td>
                                         <td className="px-6 py-4 text-center">
                                             <span
                                                 className={`px-2.5 py-1 rounded-full text-xs font-semibold ${service.status === "Active"
@@ -91,7 +103,6 @@ const Services = () => {
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex justify-center gap-2 items-center">
-
                                                 <button
                                                     onClick={() => {
                                                         setSelectedService(service);

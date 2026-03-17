@@ -1,4 +1,4 @@
-import type { ChartColorNames, DashboardData, FAQ, HelpGuides, InvoiceData, Page,  ServiceData, Status } from "./types";
+import type { ChartColorNames, DashboardData, FAQ, HelpGuides, InvoiceData, Page, Status } from "./types";
 export const pages: Page[] = [
     {
         name: "Dashboard",
@@ -37,29 +37,6 @@ export const pages: Page[] = [
     }
 ];
 
-export const servicesDataTemp: ServiceData[] = [
-    {
-        id: "1",
-        name: "GST Filing",
-        description: "Monthly GST return filing\nIncludes GSTR-1 and GSTR-3B",
-        price: 1500,
-        status: "Active"
-    },
-    {
-        id: "2",
-        name: "Income Tax Return",
-        description: "ITR filing for individuals\nIncludes verification",
-        price: 1200,
-        status: "Active"
-    },
-    {
-        id: "3",
-        name: "Audit",
-        description: "Financial audit\nBalance sheet verification",
-        price: 8000,
-        status: "Inactive"
-    }
-]
 
 export const invoicesTemp: InvoiceData[] = [
     {
@@ -69,17 +46,10 @@ export const invoicesTemp: InvoiceData[] = [
         dueDate: new Date("2026-03-10"),
         clientId: "02ed1b14-54ca-4473-adbb-99bc76dca1b9",
         items: [
-            { id: "1", serviceName: "Website Design", price: 15000, quantity: 1, tax: 18, amount: 17700 }
+            { id: "1", serviceName: "Website Design", price: 15000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" }
         ],
-        subtotal: 15000,
-        discountType: "%",
-        discount: 0,
-        total: 17700,
-        amountPaid: 5000,
-        balance: 12700,
         status: "Partial",
-        payments: undefined,
-        notes: ""
+        payments: []
     },
 
     {
@@ -89,18 +59,11 @@ export const invoicesTemp: InvoiceData[] = [
         dueDate: new Date("2026-03-12"),
         clientId: "1cf1e3fb-ef08-4556-b3cb-151b3b44b09e",
         items: [
-            { id: "1", serviceName: "Logo Design", price: 5000, quantity: 1, tax: 18, amount: 5900 },
-            { id: "2", serviceName: "Brand Guide", price: 4000, quantity: 1, tax: 18, amount: 4720 }
+            { id: "1", serviceName: "Logo Design", price: 5000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "2", serviceName: "Brand Guide", price: 4000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" }
         ],
-        subtotal: 9000,
-        discountType: "₹",
-        discount: 1000,
-        total: 10020,
-        amountPaid: 10020,
-        balance: 0,
         status: "Paid",
-        payments: undefined,
-        notes: ""
+        payments: []
     },
 
     {
@@ -110,18 +73,12 @@ export const invoicesTemp: InvoiceData[] = [
         dueDate: new Date("2026-03-13"),
         clientId: "3",
         items: [
-            { id: "1", serviceName: "Mobile App UI", price: 12000, quantity: 1, tax: 18, amount: 14160 },
-            { id: "2", serviceName: "UX Research", price: 8000, quantity: 1, tax: 18, amount: 9440 },
-            { id: "3", serviceName: "Wireframing", price: 3000, quantity: 1, tax: 18, amount: 3540 }
+            { id: "1", serviceName: "Mobile App UI", price: 12000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%"},
+            { id: "2", serviceName: "UX Research", price: 8000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "3", serviceName: "Wireframing", price: 3000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" }
         ],
-        subtotal: 23000,
-        discountType: "%",
-        discount: 5,
-        total: 25773,
-        amountPaid: 10000,
-        balance: 15773,
         status: "Partial",
-        notes: ""
+        payments: []
     },
 
     {
@@ -131,17 +88,11 @@ export const invoicesTemp: InvoiceData[] = [
         dueDate: new Date("2026-03-14"),
         clientId: "4",
         items: [
-            { id: "1", serviceName: "Hosting Setup", price: 2000, quantity: 1, tax: 18, amount: 2360 },
-            { id: "2", serviceName: "Domain Setup", price: 1000, quantity: 1, tax: 18, amount: 1180 }
+            { id: "1", serviceName: "Hosting Setup", price: 2000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "2", serviceName: "Domain Setup", price: 1000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" }
         ],
-        subtotal: 3000,
-        discountType: "%",
-        discount: 0,
-        total: 3540,
-        amountPaid: 0,
-        balance: 3540,
         status: "Sent",
-        notes: ""
+        payments: []
     },
 
     {
@@ -151,16 +102,10 @@ export const invoicesTemp: InvoiceData[] = [
         dueDate: new Date("2026-03-15"),
         clientId: "5",
         items: [
-            { id: "1", serviceName: "SEO Audit", price: 7000, quantity: 1, tax: 18, amount: 8260 }
+            { id: "1", serviceName: "SEO Audit", price: 7000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" }
         ],
-        subtotal: 7000,
-        discountType: "₹",
-        discount: 500,
-        total: 7670,
-        amountPaid: 0,
-        balance: 7670,
         status: "Overdue",
-        notes: ""
+        payments: []
     },
 
     {
@@ -170,19 +115,13 @@ export const invoicesTemp: InvoiceData[] = [
         dueDate: new Date("2026-03-16"),
         clientId: "1",
         items: [
-            { id: "1", serviceName: "Backend API", price: 15000, quantity: 1, tax: 18, amount: 17700 },
-            { id: "2", serviceName: "Database Design", price: 6000, quantity: 1, tax: 18, amount: 7080 },
-            { id: "3", serviceName: "Authentication Module", price: 5000, quantity: 1, tax: 18, amount: 5900 },
-            { id: "4", serviceName: "Admin Panel", price: 8000, quantity: 1, tax: 18, amount: 9440 }
+            { id: "1", serviceName: "Backend API", price: 15000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "2", serviceName: "Database Design", price: 6000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "3", serviceName: "Authentication Module", price: 5000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "4", serviceName: "Admin Panel", price: 8000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" }
         ],
-        subtotal: 34000,
-        discountType: "%",
-        discount: 10,
-        total: 36108,
-        amountPaid: 20000,
-        balance: 16108,
         status: "Partial",
-        notes: ""
+        payments: []
     },
 
     {
@@ -192,17 +131,11 @@ export const invoicesTemp: InvoiceData[] = [
         dueDate: new Date("2026-03-17"),
         clientId: "2",
         items: [
-            { id: "1", serviceName: "Landing Page", price: 4000, quantity: 1, tax: 18, amount: 4720 },
-            { id: "2", serviceName: "Contact Form", price: 1500, quantity: 1, tax: 18, amount: 1770 }
+            { id: "1", serviceName: "Landing Page", price: 4000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "2", serviceName: "Contact Form", price: 1500, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" }
         ],
-        subtotal: 5500,
-        discountType: "%",
-        discount: 0,
-        total: 6490,
-        amountPaid: 0,
-        balance: 6490,
         status: "Draft",
-        notes: ""
+        payments: []
     },
 
     {
@@ -212,17 +145,10 @@ export const invoicesTemp: InvoiceData[] = [
         dueDate: new Date("2026-03-18"),
         clientId: "3",
         items: [
-            { id: "1", serviceName: "Maintenance", price: 3000, quantity: 2, tax: 18, amount: 7080 }
+            { id: "1", serviceName: "Maintenance", price: 3000, quantity: 2, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" }
         ],
-        subtotal: 6000,
-        discountType: "₹",
-        discount: 0,
-        total: 7080,
-        amountPaid: 7080,
-        balance: 0,
         status: "Paid",
-        payments: undefined,
-        notes: ""
+        payments: []
     },
 
     {
@@ -232,20 +158,14 @@ export const invoicesTemp: InvoiceData[] = [
         dueDate: new Date("2026-03-19"),
         clientId: "4",
         items: [
-            { id: "1", serviceName: "UI Improvements", price: 5000, quantity: 1, tax: 18, amount: 5900 },
-            { id: "2", serviceName: "Performance Optimization", price: 7000, quantity: 1, tax: 18, amount: 8260 },
-            { id: "3", serviceName: "Bug Fixing", price: 3000, quantity: 1, tax: 18, amount: 3540 },
-            { id: "4", serviceName: "Security Patch", price: 2000, quantity: 1, tax: 18, amount: 2360 },
-            { id: "5", serviceName: "Code Refactor", price: 4000, quantity: 1, tax: 18, amount: 4720 }
+            { id: "1", serviceName: "UI Improvements", price: 5000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "2", serviceName: "Performance Optimization", price: 7000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "3", serviceName: "Bug Fixing", price: 3000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "4", serviceName: "Security Patch", price: 2000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" },
+            { id: "5", serviceName: "Code Refactor", price: 4000, quantity: 1, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" }
         ],
-        subtotal: 21000,
-        discountType: "%",
-        discount: 5,
-        total: 23541,
-        amountPaid: 0,
-        balance: 23541,
         status: "Sent",
-        notes: ""
+        payments: []
     },
 
     {
@@ -255,16 +175,10 @@ export const invoicesTemp: InvoiceData[] = [
         dueDate: new Date("2026-03-20"),
         clientId: "5",
         items: [
-            { id: "1", serviceName: "Consultation", price: 2000, quantity: 2, tax: 18, amount: 4720 }
+            { id: "1", serviceName: "Consultation", price: 2000, quantity: 2, discount: 0, sgst: 9, cgst: 9, igst: 0, discountType: "%" }
         ],
-        subtotal: 4000,
-        discountType: "%",
-        discount: 0,
-        total: 4720,
-        amountPaid: 0,
-        balance: 4720,
         status: "Cancelled",
-        notes: ""
+        payments: []
     }
 ];
 const now = new Date();
@@ -275,7 +189,7 @@ const monthlyRevenue = invoicesTemp
             x.invoiceDate.getMonth() === now.getMonth() &&
             x.invoiceDate.getFullYear() === now.getFullYear()
     )
-    .reduce((sum, x) => sum + x.total, 0);
+    .reduce((sum, x) => sum + x.payments.length, 0);
 
 export const dashboardData: DashboardData = {
     tiles: [
@@ -293,7 +207,7 @@ export const dashboardData: DashboardData = {
         },
         {
             title: "Pending Payments",
-            value: "₹" + invoicesTemp.reduce((sum, x) => sum + x.balance, 0).toLocaleString('en-IN'),
+            value: "₹" + invoicesTemp.reduce((sum, x) => sum + x.payments.length, 0).toLocaleString('en-IN'),
             icon: "ri-time-line",
             color: "amber"
         },
@@ -312,7 +226,7 @@ export const classes = {
     modalFooter: "flex justify-end gap-3 p-4 border-t border-gray-200 bg-emerald-50 rounded-b-xl",
     modalHeader: "p-4 border-b border-gray-200 flex items-center justify-between sticky top-0 h-16 bg-emerald-50 rounded-t-xl",
     label: "block text-sm font-medium text-black mb-1 disabled:text-gray-500",
-    columnHeader: "px-6 py-3 text-center font-semibold text-gray-600 uppercase"
+    columnHeader: "px-2 py-3 text-center font-semibold text-gray-600 uppercase"
 }
 
 

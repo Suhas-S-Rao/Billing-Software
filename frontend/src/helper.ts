@@ -64,8 +64,11 @@ export const numberToWords = (amount: number): string => {
 };
 
 export const numberFormat = (num: number | string) => {
-    return num.toLocaleString("en-IN", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    })
+    if (num !== undefined && num !== null) {
+        return num.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })
+    }
+    return undefined;
 }

@@ -7,7 +7,10 @@ export const getServices = async () => {
             name: true,
             description: true,
             price: true,
-            status: true
+            status: true,
+            sgst:true,
+            cgst:true,
+            igst:true
         },
         orderBy: { createdOn: "desc" }
     });
@@ -20,7 +23,10 @@ export const getService = async (id: string) => {
             name: true,
             description: true,
             price: true,
-            status: true
+            status: true,
+            sgst:true,
+            cgst:true,
+            igst:true
         },
         where: { id }
     });

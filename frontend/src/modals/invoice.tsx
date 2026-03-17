@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import DateInput from "../components/inputs/dateInput";
 import NumberInput from "../components/inputs/numberInput";
 import SearchableSelect from "../components/inputs/searchableSelect";
@@ -20,6 +20,13 @@ const InvoiceModal = ({ isOpen, onClose, onSave, invoiceData, readonly = false }
         { id: "5", status: "Overdue", },
         { id: "6", status: "Cancelled" }
     ];
+    const paymentOptions: { id: string, value: string }[] = [
+        { id: "Cash", value: "Cash" },
+        { id: "UPI", value: "UPI" },
+        { id: "BankTransfer", value: "Bank Transfer" },
+        { id: "Card", value: "Card" },
+        { id: "Cheque", value: "Cheque" }
+    ]
     const serviceOptions = services.map(s => ({
         id: s.id || "",
         value: s.name
@@ -87,7 +94,7 @@ const InvoiceModal = ({ isOpen, onClose, onSave, invoiceData, readonly = false }
         });
 
     };
-
+    
     const updateItem = useCallback((id: string, field: keyof InvoiceItem, value: string | number) => {
         setData(prev => {
 
@@ -155,7 +162,50 @@ const InvoiceModal = ({ isOpen, onClose, onSave, invoiceData, readonly = false }
         onSave(data);
         onClose();
     };
+    const updatePayment = (id: string, name: string, value: string | Number | Date) => {
+        setData(prev => ({
+            ...prev,
+            payments: (prev.payments ?? []).map(x =>
+                x.id === id ? { ...x, [name]: value } : x
+            )
+        }));
+    }
 
+    const paymentsRef = useRef<HTMLDivElement | null>(null);
+
+    const addPayment = () => {
+        setData(prev => ({
+            ...prev,
+            payments: [
+                ...(prev.payments ?? []),
+                {
+                    id: crypto.randomUUID(), mode: "Cash", amount: 0, notes: "", date: new Date()
+                }
+            ]
+        }));
+    };
+
+    useEffect(() => {
+        const container = paymentsRef.current;
+        if (container) {
+            container.scrollTo({
+                left: container.scrollWidth, // 👈 go to extreme right
+                behavior: "smooth"
+            });
+        }
+    }, [data.payments]);
+
+    const removePayment = (id: string) => {
+        setData(prev => {
+            const updatedPayments = (prev.payments ?? []).filter(x => x.id !== id);
+            const amountPaid = updatedPayments.reduce((s, x) => s + x.amount, 0);
+            const { subtotal, total, balance } = calculateTotals(prev.items, prev.discount, prev.discountType, amountPaid);
+
+            return {
+                ...prev, payments: updatedPayments, amountPaid, subtotal, total, balance
+            };
+        });
+    }
     if (!isOpen) {
         return null;
     }
@@ -185,77 +235,146 @@ const InvoiceModal = ({ isOpen, onClose, onSave, invoiceData, readonly = false }
                         />
                     </div>
                     <div className="border rounded-lg overflow-y-auto flex-1 min-h-0">
-                        <table className="w-full text-sm">
-                            <thead className="sticky top-0 bg-gray-50">
-                                <tr className="w-full">
-                                    <th className={`${classes.columnHeader}`}></th>
-                                    <th className={`${classes.columnHeader} w-[30%]`}>Service <span className="text-red-900">*</span></th>
-                                    <th className={`${classes.columnHeader} w-[30%]`}>Description</th>
+                        <table className="w-full text-sm border rounded-lg overflow-hidden">
+                            <thead className="sticky top-0 bg-gray-100 z-10">
+                                <tr>
+                                    <th className={classes.columnHeader}>#</th>
+                                    <th className={`${classes.columnHeader} w-[20%]`}>
+                                        Service <span className="text-red-500">*</span>
+                                    </th>
+                                    <th className={`${classes.columnHeader} w-[20%]`}>Description</th>
+                                    <th className={`${classes.columnHeader} w-[8%]`}>Qty</th>
                                     <th className={`${classes.columnHeader} w-[10%]`}>Price</th>
-                                    <th className={`${classes.columnHeader} w-[10%]`}>Qty</th>
-                                    <th className={`${classes.columnHeader} w-[10%]`}>Tax %</th>
-                                    <th className={`${classes.columnHeader} w-[10%]`}>Amount</th>
-                                    {!readonly &&
-                                        <th className="px-3 py-2 text-center" />
-                                    }
+                                    <th className={`${classes.columnHeader} w-[10%]`}>Discount</th>
+                                    <th className={`${classes.columnHeader} w-[12%]`}>Taxable</th>
+
+                                    {/* ✅ Tax Header */}
+                                    <th className={`${classes.columnHeader} w-[14%]`}>
+                                        <div className="text-center">
+                                            <div className="mb-1">Tax %</div>
+                                            <div className="grid grid-cols-3 text-xs">
+                                                <span>SGST</span>
+                                                <span>CGST</span>
+                                                <span>IGST</span>
+                                            </div>
+                                        </div>
+                                    </th>
+
+                                    <th className={`${classes.columnHeader} w-[10%]`}>Tax Amt</th>
+                                    <th className={`${classes.columnHeader} w-[10%]`}>Subtotal</th>
+
+                                    {!readonly && <th className="px-2 py-2"></th>}
                                 </tr>
                             </thead>
+
                             <tbody>
                                 {data.items.map((item, i) => (
                                     <tr key={item.id} className="border-t hover:bg-gray-50">
-                                        <td className="p-2">{i + 1}</td>
+
+                                        {/* Index */}
+                                        <td className="p-2 text-center">{i + 1}</td>
+
+                                        {/* Service */}
                                         <td className="p-2">
                                             <div className="grid grid-cols-3 gap-2">
-                                                {!readonly &&
-                                                    <div className="col-span-1">
-                                                        <SearchableSelect
-                                                            options={serviceOptions}
-                                                            value={item.serviceName || ""}
-                                                            placeholder="Select service"
-                                                            searchable={true}
-                                                            disabled={readonly}
-                                                            onChange={(id) => {
-                                                                const s = services.find(x => x.id === id);
-                                                                if (!s) return;
-                                                                updateItem(item.id, "serviceName", s.name);
-                                                                updateItem(item.id, "price", s.price);
-                                                                updateItem(item.id, "description", s.description);
-                                                            }}
-                                                        />
-                                                    </div>
-                                                }
-                                                <div className={`${!readonly ? "col-span-2":"col-span-3"}`}>
-                                                    <TextInput
-                                                        value={item.serviceName}
-                                                        placeholder="Or type custom"
-                                                        disabled={readonly}
-                                                        onChange={(value) => {
-                                                            updateItem(item.id, "id", "");
-                                                            updateItem(item.id, "serviceName", value);
+                                                {!readonly && (
+                                                    <SearchableSelect
+                                                        options={serviceOptions}
+                                                        value={item.serviceName || ""}
+                                                        onChange={(id) => {
+                                                            const s = services.find(x => x.id === id);
+                                                            if (!s) return;
+                                                            updateItem(item.id, "serviceName", s.name);
+                                                            updateItem(item.id, "price", s.price);
+                                                            updateItem(item.id, "description", s.description);
                                                         }}
                                                     />
-                                                </div>
+                                                )}
+
+                                                <TextInput
+                                                    value={item.serviceName}
+                                                    onChange={(value) => {
+                                                        updateItem(item.id, "id", "");
+                                                        updateItem(item.id, "serviceName", value);
+                                                    }}
+                                                />
                                             </div>
                                         </td>
+
+                                        {/* Description */}
                                         <td className="p-2">
-                                            <TextInput value={item.description ?? ""} disabled={readonly} required={true} onChange={(value) => updateItem(item.id, "description", value)} />
+                                            <TextInput
+                                                value={item.description ?? ""}
+                                                onChange={(value) => updateItem(item.id, "description", value)}
+                                            />
                                         </td>
+
+                                        {/* Qty */}
                                         <td className="p-2">
-                                            <NumberInput value={item.price} disabled={readonly} required={true} onChange={(value) => updateItem(item.id, "price", value)} min={0} />
+                                            <NumberInput
+                                                value={item.quantity}
+                                                onChange={(value) => updateItem(item.id, "quantity", value)}
+                                            />
                                         </td>
+
+                                        {/* Price */}
                                         <td className="p-2">
-                                            <NumberInput min={0} value={item.quantity} onChange={(value) => updateItem(item.id, "quantity", value)} disabled={readonly} />
+                                            <NumberInput
+                                                value={item.price}
+                                                onChange={(value) => updateItem(item.id, "price", value)}
+                                            />
                                         </td>
+
+                                        {/* Discount */}
                                         <td className="p-2">
-                                            <NumberInput min={0} value={item.tax} onChange={(value) => updateItem(item.id, "tax", value)} disabled={readonly} />
+                                            <NumberInput
+                                                value={item.discount || 0}
+                                                onChange={(value) => updateItem(item.id, "discount", value)}
+                                            />
                                         </td>
-                                        <td className="p-2 text-right font-semibold text-gray-700 pr-8">
+
+                                        {/* Taxable */}
+                                        <td className="p-2">
+                                            ₹{numberFormat(calculateTaxAmt(item))}
+
+                                        </td>
+
+                                        {/* ✅ Tax Split (FIXED GRID) */}
+                                        <td className="p-2">
+                                            <div className="grid grid-cols-3 gap-1">
+                                                <NumberInput
+                                                    value={item.sgst || 0}
+                                                    onChange={(v) => updateItem(item.id, "sgst", v)}
+                                                />
+                                                <NumberInput
+                                                    value={item.cgst || 0}
+                                                    onChange={(v) => updateItem(item.id, "cgst", v)}
+                                                />
+                                                <NumberInput
+                                                    value={item.igst || 0}
+                                                    onChange={(v) => updateItem(item.id, "igst", v)}
+                                                />
+                                            </div>
+                                        </td>
+
+                                        {/* Tax Amount */}
+                                        <td className="p-2 text-center">
+                                            ₹{numberFormat(item.taxAmount || 0)}
+                                        </td>
+
+                                        {/* Subtotal */}
+                                        <td className="p-2 text-right font-semibold pr-4">
                                             ₹{numberFormat(item.amount)}
                                         </td>
+
+                                        {/* Delete */}
                                         {!readonly && (
                                             <td className="text-center">
-                                                <button onClick={() => removeItem(item.id)} className="text-red-500 hover:text-red-600 pr-4 cursor-pointer">
-                                                    <i className="ri-delete-bin-fill text-xl"></i>
+                                                <button
+                                                    onClick={() => removeItem(item.id)}
+                                                    className="text-red-500 hover:text-red-600"
+                                                >
+                                                    <i className="ri-delete-bin-fill text-lg"></i>
                                                 </button>
                                             </td>
                                         )}
@@ -265,20 +384,51 @@ const InvoiceModal = ({ isOpen, onClose, onSave, invoiceData, readonly = false }
                         </table>
                     </div>
                     {!readonly && (
-                        <div>
+                        <div className="flex gap-3">
                             <button onClick={addItem} className={classes.primaryButton}><i className="ri-add-line"></i>Add Service</button>
+                            <button onClick={addPayment} className={classes.primaryButton}><i className="ri-add-line"></i> Add Payment</button>
                         </div>
                     )}
                 </div>
-                <div className="flex justify-end m-6">
-                    <div className="flex flex-col w-80 gap-2 text-sm">
-                        <div className="grid grid-cols-[3fr_1fr] items-center">
+                <div className="flex justify-between gap-5 m-6">
+
+                    <div
+                        ref={paymentsRef}
+                        className="flex flex-1 gap-4 p-4 overflow-x-auto scroll-smooth bg-gray-50 rounded-xl border"
+                    >
+                        {data.payments && (
+                            <>
+                                <div className="sticky top-0 left-0 flex flex-col text-xs font-semibold text-gray-500 min-w-max bg-white border rounded-xl p-3 space-y-2 z-[100] shadow-xl shadow-black/75">
+                                    <p className="h-10 flex items-center">Payment Mode</p>
+                                    <p className="h-10 flex items-center">Amount</p>
+                                    <p className="h-10 flex items-center">Date</p>
+                                    <p className="h-10 flex items-center">Notes</p>
+                                    <p className="h-10 flex items-center text-red-500">Action</p>
+                                </div>
+                                {data.payments?.map((p) => (
+                                    <div key={p.id} className="min-w-max bg-white border rounded-xl p-3 space-y-2 shadow-sm hover:shadow-md transition" >
+                                        <SearchableSelect options={paymentOptions} value={p.mode} onChange={(value) => updatePayment(p.id, "mode", value)} disabled={readonly} />
+                                        <NumberInput value={p.amount} min={0} onChange={(value) => updatePayment(p.id, "amount", value)} disabled={readonly} />
+                                        <DateInput value={p.date} onChange={(value) => updatePayment(p.id, "date", value)} disabled={readonly} />
+                                        <TextInput value={p.notes || ""} placeholder="Notes" onChange={(value) => updatePayment(p.id, "notes", value)} disabled={readonly} />
+                                        {!readonly && (
+                                            <button className="flex items-center justify-center w-full h-10 text-white bg-red-500 hover:bg-red-600 rounded-lg transition cursor-pointer" onClick={() => removePayment(p.id)}>
+                                                <i className="ri-delete-bin-fill text-lg mr-2"></i>Remove
+                                            </button>
+                                        )}
+                                    </div>
+                                ))}
+                            </>
+                        )}
+                    </div>
+                    <div className="flex flex-col justify-end w-80 gap-5 text-mb p-6 bg-gray-50 rounded-xl border">
+                        <div className="grid grid-cols-[5fr_4fr] items-center">
                             <span>Subtotal</span>
                             <span className="text-right">₹{numberFormat(data.subtotal)}</span>
                         </div>
-                        <div className="grid grid-cols-[2fr_1fr_1fr] items-center">
+                        <div className="grid grid-cols-[5fr_2fr_2fr] items-center">
                             <span>Discount</span>
-                            <div className={`inline-flex rounded-lg overflow-hidden border border-gray-300 shadow-sm mr-6 ${readonly ? "pointer-events-none" : ""}`}>
+                            <div className={`inline-flex rounded-lg overflow-hidden border border-gray-300 shadow-sm mr-2 ${readonly ? "pointer-events-none" : ""}`}>
                                 <button
                                     type="button"
                                     className={`w-10 h-8 flex items-center justify-center font-semibold cursor-pointer transition active:scale-95 ${data.discountType === "%" ? "bg-emerald-500 text-white" : "bg-gray-100 hover:bg-gray-200 text-gray-700"} border-r border-gray-300 `}
@@ -294,14 +444,14 @@ const InvoiceModal = ({ isOpen, onClose, onSave, invoiceData, readonly = false }
                             </div>
                             <NumberInput min={0} max={data.discountType === "%" ? 100 : undefined} value={data.discount} onChange={(value) => handleChange("discount", value)} disabled={readonly} />
                         </div>
-                        <div className="grid grid-cols-[3fr_1fr] font-semibold items-center">
+
+                        <div className="grid grid-cols-[5fr_4fr] font-semibold items-center">
                             <span>Total</span>
                             <span className="text-right">₹{numberFormat(data.total)}</span>
                         </div>
                         <div className="grid grid-cols-[3fr_1fr] items-center">
                             <span>Amount Paid</span>
-                            <NumberInput min={0} value={data.amountPaid} onChange={(value) => handleChange("amountPaid", value)} disabled={readonly} />
-
+                            <span className="text-right">₹{numberFormat(data.balance)}</span>
                         </div>
                         <div className="grid grid-cols-[3fr_1fr] font-semibold items-center">
                             <span>Balance</span>

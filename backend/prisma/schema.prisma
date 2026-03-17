@@ -7,28 +7,31 @@ datasource db {
 }
 
 model Client {
-  id         String    @id @default(uuid())
-  name       String
-  phone      String
-  email      String
-  pan        String
-  gstin      String
-  address    String
-  notes      String
-  status     Status
-  createdOn  DateTime  @default(now())
-  modifiedOn DateTime  @updatedAt
-  invoices   Invoice[]
+  id            String    @id @default(uuid())
+  name          String
+  phone         String
+  email         String
+  pan           String
+  gstin         String
+  address       String
+  notes         String
+  status        Status
+  createdOn     DateTime  @default(now())
+  modifiedOn    DateTime  @updatedAt
+  invoices      Invoice[]
 }
 
 model Service {
-  id          String   @id @default(uuid())
-  name        String
-  description String
-  price       Float
-  status      Status
-  createdOn   DateTime @default(now())
-  modifiedOn  DateTime @updatedAt
+  id            String   @id @default(uuid())
+  name          String
+  description   String
+  price         Float
+  sgst          Float @default(0)
+  cgst          Float @default(0)
+  igst          Float @default(0)
+  status        Status
+  createdOn     DateTime @default(now())
+  modifiedOn    DateTime @updatedAt
 }
 
 model Invoice {
@@ -77,12 +80,12 @@ model Payment {
 model InvoiceSettings {
     id                  String        @id @default(uuid())
     paperSize           String
-    paperWidth          Int
-    paperHeight         Int
-    marginTop           Int
-    marginBottom        Int
-    marginLeft          Int
-    marginRight         Int
+    paperWidth          Float
+    paperHeight         Float
+    marginTop           Float
+    marginBottom        Float
+    marginLeft          Float
+    marginRight         Float
     showHeader          Boolean       @default(true)
     showAddress         Boolean       @default(true)
     showPhone           Boolean       @default(true)

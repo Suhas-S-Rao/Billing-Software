@@ -77,6 +77,9 @@ export type ServiceData = {
     description: string
     price: number
     status: "Active" | "Inactive"
+    cgst: number
+    sgst: number
+    igst: number
 }
 
 export type ServiceModalProps = {
@@ -106,17 +109,21 @@ export type InvoiceItem = {
     id: string
     serviceName: string
     description?: string
-    price: number
     quantity: number
-    tax: number
-    amount: number
+    price: number
+    discountType: "%" | "₹"
+    discount: number
+    cgst: number
+    sgst: number
+    igst: number
 }
 
-export type Payments = {
+export type Payment = {
     id: string
-    amount: string
-    paymentDate: Date
-    paymentMode: PaymentMode
+    mode: PaymentMode
+    amount: number
+    date: Date
+    notes?: string
 }
 
 export type InvoiceData = {
@@ -126,15 +133,8 @@ export type InvoiceData = {
     dueDate: Date
     clientId: string
     items: InvoiceItem[]
-    subtotal: number
-    discountType: "%" | "₹"
-    discount: number
-    total: number
-    amountPaid: number
-    balance: number
     status: InvoiceStatus
-    payments?: Payments[]
-    notes: string
+    payments: Payment[]
 }
 
 export type InvoiceModalProps = {
@@ -170,10 +170,10 @@ type LogoPostions = "Left" | "Right";
 type LogoSize = "Small" | "Medium" | "Large";
 
 export type PrintSettings = {
-    id:string
+    id: string
     paperSize: PaperSize
-    paperWidth:number
-    paperHeight:number
+    paperWidth: number
+    paperHeight: number
     marginTop: number
     marginBottom: number
     marginLeft: number
@@ -213,6 +213,7 @@ export type ModalFields<T> = {
     type: InputType
     required: boolean
     values?: [string, string]
+
 }
 
 export type ModalProps<T> = {
@@ -299,3 +300,5 @@ export type HelpGuides = {
 }
 
 export type Status = "All" | "Active" | "Inactive";
+
+
