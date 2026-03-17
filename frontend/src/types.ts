@@ -1,0 +1,301 @@
+export type Page = {
+    name: string
+    icon: string
+    tagLine: string
+}
+
+export type TailwindColors =
+    "red"
+    | "orange"
+    | "amber"
+    | "yellow"
+    | "lime"
+    | "green"
+    | "emerald"
+    | "teal"
+    | "cyan"
+    | "sky"
+    | "blue"
+    | "indigo"
+    | "violet"
+    | "purple"
+    | "fuchsia"
+    | "pink"
+    | "rose"
+    | "slate"
+    | "gray"
+    | "zinc"
+    | "neutral"
+    | "stone"
+    | "taupe"
+    | "mauve"
+    | "mist"
+    | "olive";
+
+export type TailwindColorsShades = 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950;
+
+export type Tile = {
+    title: string
+    icon: string
+    color: TailwindColors
+    value: string
+}
+
+export type DashboardData = {
+    tiles: Tile[]
+}
+
+export type RecentActivity = {
+    title: string
+    placeholder: string
+    data: string[]
+}
+
+export type ClientData = {
+    id?: string
+    name: string
+    phone: string
+    email: string
+    pan: string
+    gstin: string
+    address: string
+    notes: string
+    status: "Active" | "Inactive"
+};
+
+export type ClientModalProps = {
+    isOpen: boolean
+    onClose: () => void
+    clientData?: ClientData
+    onSave: (clientData: ClientData) => void
+    readonly?: boolean
+}
+
+export type ServiceData = {
+    id?: string
+    name: string
+    description: string
+    price: number
+    status: "Active" | "Inactive"
+}
+
+export type ServiceModalProps = {
+    isOpen?: boolean
+    onClose: () => void
+    onSave: (service: ServiceData) => void
+    serviceData?: ServiceData
+    readonly?: boolean
+}
+
+export type InvoiceStatus =
+    | "Draft"
+    | "Sent"
+    | "Paid"
+    | "Partial"
+    | "Overdue"
+    | "Cancelled";
+
+export type PaymentMode =
+    | "Cash"
+    | "Bank Transfer"
+    | "UPI"
+    | "Card"
+    | "Cheque";
+
+export type InvoiceItem = {
+    id: string
+    serviceName: string
+    description?: string
+    price: number
+    quantity: number
+    tax: number
+    amount: number
+}
+
+export type Payments = {
+    id: string
+    amount: string
+    paymentDate: Date
+    paymentMode: PaymentMode
+}
+
+export type InvoiceData = {
+    id: string
+    invoiceNumber: string
+    invoiceDate: Date
+    dueDate: Date
+    clientId: string
+    items: InvoiceItem[]
+    subtotal: number
+    discountType: "%" | "₹"
+    discount: number
+    total: number
+    amountPaid: number
+    balance: number
+    status: InvoiceStatus
+    payments?: Payments[]
+    notes: string
+}
+
+export type InvoiceModalProps = {
+    isOpen: boolean
+    onClose: () => void
+    onSave: (data: InvoiceData) => void
+    invoiceData?: InvoiceData
+    readonly?: boolean
+}
+
+export type ToggleButtonProps = {
+    label?: string
+    required?: boolean
+    status: boolean
+    onToggle: () => void
+    labels?: [string, string]
+    disabled?: boolean
+};
+
+export type TextAreaInputProps = {
+    label?: string
+    required?: boolean
+    value: string
+    onChange: (value: string) => void
+    placeholder?: string
+    disabled?: boolean
+}
+
+export type PaperSize = "A4" | "A5" | "Letter";
+
+type TitlePostions = "Left" | "Center" | "Right";
+type LogoPostions = "Left" | "Right";
+type LogoSize = "Small" | "Medium" | "Large";
+
+export type PrintSettings = {
+    id:string
+    paperSize: PaperSize
+    paperWidth:number
+    paperHeight:number
+    marginTop: number
+    marginBottom: number
+    marginLeft: number
+    marginRight: number
+    showHeader: boolean
+    showAddress: boolean
+    showPhone: boolean
+    showEmail: boolean
+    logoSize: LogoSize
+    showLogo: boolean
+    logoPosition: LogoPostions
+    titlePosition: TitlePostions
+    showClientDetails: boolean
+    showClientAddress: boolean
+    showClientPhone: boolean
+    showClientEmail: boolean
+    showFooter: boolean
+    footerText: string
+    showSignature: boolean
+    signature: string
+    showPageNumber: boolean
+}
+
+export type CompanySettings = {
+    companyName: string
+    address: string
+    phone: string
+    email?: string
+    gstin?: string
+    pan?: string
+    logo?: string
+}
+
+export type ModalFields<T> = {
+    label: string
+    name: Extract<keyof T, string>
+    type: InputType
+    required: boolean
+    values?: [string, string]
+}
+
+export type ModalProps<T> = {
+    isOpen: boolean
+    onClose: () => void
+    data: T
+    fields: ModalFields<T>[]
+    onSave: (data: T) => void
+    readonly: boolean
+    title: string
+}
+
+export type InputType = "text" | "tel" | "email" | "number" | "textarea" | "toggle";
+
+export type TextInputProps = {
+    label?: string
+    required?: boolean
+    value?: string
+    onChange: (val: string) => void
+    disabled?: boolean
+    placeholder?: string
+    type?: "text" | "tel" | "email"
+};
+
+export type NumberInputProps = {
+    label?: string
+    required?: boolean
+    value: string | number
+    onChange: (val: number) => void
+    disabled?: boolean
+    placeholder?: string
+    min?: number
+    max?: number
+};
+
+export type UploadImageProps = {
+    label: string
+    required?: boolean
+    onChange: (file: File | undefined) => void
+    disabled?: boolean
+    previewSize?: string
+    preview?: string
+    buttonLabel: string
+}
+
+export type ChartColorNames = "navyBlue" | "royalBlue" | "skyBlue" | "cyan" | "teal" | "emerald" | "amber" | "orange" | "rose" | "pink" | "violet" | "indigo";
+
+
+export type BarChartPoint = { x: string | string[]; y: number };
+
+export type BarChartDataset = {
+    label: string;
+    data: BarChartPoint[];
+    color: ChartColorNames;
+};
+
+export type BarChartProps = {
+    datasets: BarChartDataset[];
+    stacked?: boolean;
+    valueType?: "number" | "rupees";
+};
+
+export type PieChartDataset = {
+    label: string
+    value: number
+    color: ChartColorNames
+};
+
+export type PieChartProps = {
+    datasets: PieChartDataset[]
+    valueType: "number" | "rupees"
+};
+
+export type FAQ = {
+    question: string;
+    answer: string;
+};
+
+export type HelpGuides = {
+    id: string
+    title: string
+    description: string
+    steps: { title: string, description: string }[]
+}
+
+export type Status = "All" | "Active" | "Inactive";

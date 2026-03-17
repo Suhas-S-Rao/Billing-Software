@@ -1,0 +1,165 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Client {
+  id         String    @id @default(uuid())
+  name       String
+  phone      String
+  email      String
+  pan        String
+  gstin      String
+  address    String
+  notes      String
+  status     Status
+  createdOn  DateTime  @default(now())
+  modifiedOn DateTime  @updatedAt
+  invoices   Invoice[]
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  name        String
+  description String
+  price       Float
+  status      Status
+  createdOn   DateTime @default(now())
+  modifiedOn  DateTime @updatedAt
+}
+
+model Invoice {
+  id            String        @id @default(uuid())
+  invoiceNumber String        @unique
+  invoiceDate   DateTime
+  dueDate       DateTime
+  clientId      String
+  subtotal      Float
+  discountType  DiscountType
+  discount      Float
+  total         Float
+  amountPaid    Float
+  balance       Float
+  status        InvoiceStatus
+  notes         String
+  createdOn     DateTime      @default(now())
+  modifiedOn    DateTime      @updatedAt
+  client        Client        @relation(fields: [clientId], references: [id])
+  items         InvoiceItem[]
+  payments      Payment[]
+}
+
+model InvoiceItem {
+  id          String  @id @default(uuid())
+  invoiceId   String
+  serviceName String
+  description String?
+  price       Float
+  quantity    Int
+  tax         Float
+  amount      Float
+  invoice     Invoice @relation(fields: [invoiceId], references: [id])
+}
+
+model Payment {
+  id          String      @id @default(uuid())
+  invoiceId   String
+  amount      Float
+  paymentMode PaymentMode
+  paymentDate DateTime
+  createdOn   DateTime    @default(now())
+  invoice     Invoice     @relation(fields: [invoiceId], references: [id])
+}
+
+model InvoiceSettings {
+    id                  String        @id @default(uuid())
+    paperSize           String
+    paperWidth          Int
+    paperHeight         Int
+    marginTop           Int
+    marginBottom        Int
+    marginLeft          Int
+    marginRight         Int
+    showHeader          Boolean       @default(true)
+    showAddress         Boolean       @default(true)
+    showPhone           Boolean       @default(true)
+    showEmail           Boolean       @default(true)
+    showLogo            Boolean       @default(true)
+    logoSize            LogoSize
+    logoPosition        LogoPosition
+    titlePosition       TitlePosition
+    showClientDetails   Boolean       @default(true)
+    showClientAddress   Boolean       @default(true)
+    showClientPhone     Boolean       @default(true)
+    showClientEmail     Boolean       @default(true)
+    showFooter          Boolean       @default(true)
+    footerText          String?
+    showSignature       Boolean       @default(false)
+    signature           String?
+    showPageNumber      Boolean       @default(true)
+    createdOn           DateTime      @default(now())
+    updatedOn           DateTime      @updatedAt
+}
+
+enum Status {
+  Active
+  Inactive
+}
+
+enum DiscountType {
+  PERCENT
+  INR
+}
+
+enum InvoiceStatus {
+  Draft
+  Sent
+  Paid
+  Partial
+  Overdue
+  Cancelled
+}
+
+enum PaymentMode {
+  Cash
+  BankTransfer
+  UPI
+  Card
+  Cheque
+}
+
+enum LogoSize {
+  Small
+  Medium
+  Large
+}
+
+enum LogoPosition {
+  Left
+  Right
+}
+
+enum TitlePosition {
+  Left
+  Center
+  Right
+}
+
+
+model Company {
+  id        String   @id @default("COMPANY")
+
+  name      String
+  address   String
+  phone     String
+  email     String
+  gstin     String?
+  pan       String?
+  logo      String?
+
+  createdOn DateTime @default(now())
+  updatedOn DateTime @updatedAt
+}
