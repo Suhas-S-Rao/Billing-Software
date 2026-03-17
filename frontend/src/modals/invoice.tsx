@@ -8,25 +8,26 @@ import { useData } from "../context/dataContext";
 import { defaultInvoiceData, defaultInvoiceItem } from "../defaultValues";
 import type { InvoiceData, InvoiceItem, InvoiceModalProps, InvoiceStatus } from "../types";
 import { numberFormat } from "../helper";
-
+const invoiceStatus: { id: string, status: InvoiceStatus }[] = [
+    { id: "1", status: "Draft", },
+    { id: "2", status: "Sent", },
+    { id: "3", status: "Paid", },
+    { id: "4", status: "Partial", },
+    { id: "5", status: "Overdue", },
+    { id: "6", status: "Cancelled" }
+];
+const paymentOptions: { id: string, value: string }[] = [
+    { id: "Cash", value: "Cash" },
+    { id: "UPI", value: "UPI" },
+    { id: "BankTransfer", value: "Bank Transfer" },
+    { id: "Card", value: "Card" },
+    { id: "Cheque", value: "Cheque" }
+]
 const InvoiceModal = ({ isOpen, onClose, onSave, invoiceData, readonly = false }: InvoiceModalProps) => {
     const [data, setData] = useState<InvoiceData>(defaultInvoiceData);
     const { clients, services } = useData();
-    const invoiceStatus: { id: string, status: InvoiceStatus }[] = [
-        { id: "1", status: "Draft", },
-        { id: "2", status: "Sent", },
-        { id: "3", status: "Paid", },
-        { id: "4", status: "Partial", },
-        { id: "5", status: "Overdue", },
-        { id: "6", status: "Cancelled" }
-    ];
-    const paymentOptions: { id: string, value: string }[] = [
-        { id: "Cash", value: "Cash" },
-        { id: "UPI", value: "UPI" },
-        { id: "BankTransfer", value: "Bank Transfer" },
-        { id: "Card", value: "Card" },
-        { id: "Cheque", value: "Cheque" }
-    ]
+
+
     const serviceOptions = services.map(s => ({
         id: s.id || "",
         value: s.name
@@ -94,7 +95,7 @@ const InvoiceModal = ({ isOpen, onClose, onSave, invoiceData, readonly = false }
         });
 
     };
-    
+
     const updateItem = useCallback((id: string, field: keyof InvoiceItem, value: string | number) => {
         setData(prev => {
 
