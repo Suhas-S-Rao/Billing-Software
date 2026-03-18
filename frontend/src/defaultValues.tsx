@@ -1,4 +1,4 @@
-import type { ClientData, InvoiceData, InvoiceItem, ServiceData } from "./types";
+import type { ClientData, InvoiceData, InvoiceItem, Payment, ServiceData } from "./types";
 
 export const defaultClientData: ClientData = {
     id: "",
@@ -18,33 +18,50 @@ export const defaultServiceData: ServiceData = {
     name: "",
     description: "",
     price: 0,
-    status: "Active"
+    status: "Active",
+    sgst: 0,
+    cgst: 0,
+    igst: 0
 };
 
 export const defaultInvoiceItem: InvoiceItem = {
     id: "",
     serviceName: "",
-    description: undefined,
-    price: 0,
+    description: "",
     quantity: 1,
-    tax: 0,
-    amount: 0
+    price: 0,
+    discountType: "%",
+    discount: 0,
+    taxableAmt: 0,
+    cgst: 0,
+    sgst: 0,
+    igst: 0,
+    taxAmt: 0,
+    total: 0
 };
 
 export const defaultInvoiceData: InvoiceData = {
     id: "",
-    invoiceNumber: "",
-    invoiceDate: new Date(),
-    dueDate: new Date(),
+    number: "",
+    date: new Date,
+    dueDate: new Date,
     clientId: "",
     items: [],
-    subtotal: 0,
-    discountType: "%",
-    discount: 0,
-    total: 0,
-    amountPaid: 0,
-    balance: 0,
     status: "Draft",
-    payments: undefined,
-    notes: ""
+    payments: [],
+    total: 0,
+    balance: 0,
+    sgst: 0,
+    cgst: 0,
+    igst: 0,
+    amountPaid: 0,
+    taxableAmt: 0
 };
+
+export const defaultPayment: Payment = {
+    id: "",
+    mode: "Cash",
+    amount: 0,
+    date: new Date,
+    notes: ""
+}

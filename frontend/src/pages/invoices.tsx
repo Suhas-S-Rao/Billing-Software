@@ -66,7 +66,7 @@ const Invoices = () => {
                         <thead className="sticky top-0 bg-emerald-50 border-b border-gray-200">
                             <tr>
                                 <th className="px-6 py-3 text-center font-semibold text-gray-600 uppercase">Client Name</th>
-                                <th className="px-6 py-3 text-center font-semibold text-gray-600 uppercase">Invoice Id</th>
+                                <th className="px-6 py-3 text-center font-semibold text-gray-600 uppercase">Invoice Number</th>
                                 <th className="px-6 py-3 text-center font-semibold text-gray-600 uppercase">Invoice Date</th>
                                 <th className="px-6 py-3 text-center font-semibold text-gray-600 uppercase">Invoice Status</th>
                                 <th className="px-6 py-3 text-center font-semibold text-gray-600 uppercase">Total</th>
@@ -85,7 +85,7 @@ const Invoices = () => {
                                             {invoice.id}
                                         </td>
                                         <td className="px-6 py-4text-gray-600 text-center">
-                                            {invoice.invoiceDate.toLocaleDateString('en-GB')}
+                                            {invoice.date.toLocaleDateString('en-GB')}
                                         </td>
                                         <td className="px-6 py-4 text-center">
                                             <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${invoice.status === "Paid" ? "bg-emerald-500 text-white" : "bg-gray-200 text-gray-600"}`} >

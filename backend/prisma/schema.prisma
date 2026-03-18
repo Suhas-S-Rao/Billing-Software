@@ -36,18 +36,18 @@ model Service {
 
 model Invoice {
   id            String        @id @default(uuid())
-  invoiceNumber String        @unique
-  invoiceDate   DateTime
+  number        String        @unique
+  date          DateTime
   dueDate       DateTime
   clientId      String
-  subtotal      Float
-  discountType  DiscountType
-  discount      Float
+  taxableAmt    Float
+  sgct          Float
+  cgst          Float
+  igst          Float
   total         Float
   amountPaid    Float
   balance       Float
   status        InvoiceStatus
-  notes         String
   createdOn     DateTime      @default(now())
   modifiedOn    DateTime      @updatedAt
   client        Client        @relation(fields: [clientId], references: [id])
@@ -56,25 +56,34 @@ model Invoice {
 }
 
 model InvoiceItem {
-  id          String  @id @default(uuid())
-  invoiceId   String
-  serviceName String
-  description String?
-  price       Float
-  quantity    Int
-  tax         Float
-  amount      Float
-  invoice     Invoice @relation(fields: [invoiceId], references: [id])
+  id            String       @id @default(uuid())
+  invoiceId     String
+  serviceName   String
+  description   String?
+  quantity      Int
+  price         Float
+  discountType  DiscountType @default(PERCENT)
+  discount      Float
+  taxableAmt    Float
+  sgst          Float
+  cgst          Float
+  igst          Float
+  taxAmt        Float
+  total         Float
+  createdOn     DateTime      @default(now())
+  modifiedOn    DateTime      @updatedAt
+  invoice       Invoice @relation(fields: [invoiceId], references: [id])
 }
 
 model Payment {
-  id          String      @id @default(uuid())
-  invoiceId   String
-  amount      Float
-  paymentMode PaymentMode
-  paymentDate DateTime
-  createdOn   DateTime    @default(now())
-  invoice     Invoice     @relation(fields: [invoiceId], references: [id])
+  id            String      @id @default(uuid())
+  invoiceId     String
+  amount        Float
+  mode          PaymentMode
+  date          DateTime
+  notes         String?
+  createdOn     DateTime    @default(now())
+  invoice       Invoice     @relation(fields: [invoiceId], references: [id])
 }
 
 model InvoiceSettings {

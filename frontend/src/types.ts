@@ -92,7 +92,6 @@ export type ServiceModalProps = {
 
 export type InvoiceStatus =
     | "Draft"
-    | "Sent"
     | "Paid"
     | "Partial"
     | "Overdue"
@@ -113,9 +112,12 @@ export type InvoiceItem = {
     price: number
     discountType: "%" | "₹"
     discount: number
+    taxableAmt: number
     cgst: number
     sgst: number
     igst: number
+    taxAmt: number
+    total: number
 }
 
 export type Payment = {
@@ -128,13 +130,20 @@ export type Payment = {
 
 export type InvoiceData = {
     id: string
-    invoiceNumber: string
-    invoiceDate: Date
+    number: string
+    date: Date
     dueDate: Date
     clientId: string
     items: InvoiceItem[]
     status: InvoiceStatus
     payments: Payment[]
+    total: number
+    balance: number
+    sgst: number
+    cgst: number
+    igst: number
+    amountPaid: number
+    taxableAmt: number
 }
 
 export type InvoiceModalProps = {

@@ -4,72 +4,90 @@ export const getInvoices = async () => {
     return prisma.invoice.findMany({
         select: {
             id: true,
-            invoiceNumber: true,
-            invoiceDate: true,
-            total: true,
-            status: true,
-            client: {
-                select: {
-                    id: true,
-                    name: true
-                }
-            },
+            number: true,
+            date: true,
+            dueDate: true,
+            clientId: true,
             items: {
                 select: {
                     id: true,
                     serviceName: true,
-                    description:true,
-                    price: true,
+                    description: true,
                     quantity: true,
-                    amount: true,
-                    tax:true
+                    price: true,
+                    discountType: true,
+                    discount: true,
+                    taxableAmt: true,
+                    sgst: true,
+                    cgst: true,
+                    igst: true,
+                    taxAmt: true,
+                    total: true
                 }
             },
+            taxableAmt: true,
+            sgct: true,
+            cgst: true,
+            igst: true,
+            total: true,
             payments: {
                 select: {
-                    id:true,
+                    id: true,
+                    mode: true,
                     amount: true,
-                    paymentMode: true,
-                    paymentDate: true
+                    date: true,
+                    notes: true
                 }
-            }
+            },
+            amountPaid: true,
+            balance: true,
+            status: true
         }
     });
 };
 
 export const getInvoice = async (id: string) => {
     return prisma.invoice.findUnique({
-         select: {
+        select: {
             id: true,
-            invoiceNumber: true,
-            invoiceDate: true,
-            total: true,
-            status: true,
-            client: {
-                select: {
-                    id: true,
-                    name: true
-                }
-            },
+            number: true,
+            date: true,
+            dueDate: true,
+            clientId: true,
             items: {
                 select: {
                     id: true,
                     serviceName: true,
-                    description:true,
-                    price: true,
+                    description: true,
                     quantity: true,
-                    amount: true,
-                    tax:true
+                    price: true,
+                    discountType: true,
+                    discount: true,
+                    taxableAmt: true,
+                    sgst: true,
+                    cgst: true,
+                    igst: true,
+                    taxAmt: true,
+                    total: true
                 }
             },
+            taxableAmt: true,
+            sgct: true,
+            cgst: true,
+            igst: true,
+            total: true,
             payments: {
                 select: {
-                    id:true,
+                    id: true,
+                    mode: true,
                     amount: true,
-                    paymentMode: true,
-                    paymentDate: true
+                    date: true,
+                    notes: true
                 }
-            }
+            },
+            amountPaid: true,
+            balance: true,
+            status: true
         },
         where: { id }
     });

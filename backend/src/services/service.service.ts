@@ -8,9 +8,9 @@ export const getServices = async () => {
             description: true,
             price: true,
             status: true,
-            sgst:true,
-            cgst:true,
-            igst:true
+            sgst: true,
+            cgst: true,
+            igst: true
         },
         orderBy: { createdOn: "desc" }
     });
@@ -24,9 +24,9 @@ export const getService = async (id: string) => {
             description: true,
             price: true,
             status: true,
-            sgst:true,
-            cgst:true,
-            igst:true
+            sgst: true,
+            cgst: true,
+            igst: true
         },
         where: { id }
     });
