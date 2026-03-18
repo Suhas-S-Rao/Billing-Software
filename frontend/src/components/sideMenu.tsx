@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { pages } from "../constants";
 
-const SideMenu = () => { 
+const SideMenu = () => {
     const [activePage, setActivePage] = useState<string>("Dashboard");
     const { pathname } = useLocation();
 
@@ -13,8 +13,8 @@ const SideMenu = () => {
 
     return (
         <>
-            <aside className="sticky top-0 left-0 h-screen bg-white border-r border-gray-200 z-50">
-                <div className="flex items-center justify-center p-[12px] border-b border-gray-200 h-[80px]">
+            <aside className="sticky top-0 left-0 min-h-screen bg-white border-r border-gray-200 z-50">
+                <div className="flex items-center justify-center p-[12px] border-b border-gray-200 h-[60px] md:h-[70px] xl:h-[80px]">
                     <img alt="Logo" className="h-full object-contain" src="./Deyaka Logo.svg" />
                 </div>
                 <nav className="p-4 space-y-1">

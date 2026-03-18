@@ -267,6 +267,20 @@ export type UploadImageProps = {
     preview?: string
     buttonLabel: string
 }
+type Option = {
+    id: string
+    value: string
+};
+export type SearchableSelectProps = {
+    label?: string
+    required?: boolean
+    options: Option[]
+    value: string
+    onChange: (id: string) => void
+    placeholder?: string
+    disabled?: boolean
+    searchable?: boolean
+};
 
 export type ChartColorNames = "navyBlue" | "royalBlue" | "skyBlue" | "cyan" | "teal" | "emerald" | "amber" | "orange" | "rose" | "pink" | "violet" | "indigo";
 
@@ -310,4 +324,12 @@ export type HelpGuides = {
 
 export type Status = "All" | "Active" | "Inactive";
 
-
+export type TableFilterProps = {
+    status: Status
+    addBtnLabel: string
+    searchText: string
+    placeholder: string
+    onSearchInput: (searchText: string) => void
+    onStatusChange: (status: Status) => void
+    onBtnClick: () => void
+}

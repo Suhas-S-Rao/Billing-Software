@@ -5,7 +5,7 @@ import Modal from "./modal";
 
 const ClientModal = ({ isOpen = false, onClose, clientData, onSave, readonly = false }: ClientModalProps) => {
     const clientFields: ModalFields<ClientData>[] = [
-        { label: "ClientName", name: "name", type: "text", required: true },
+        { label: "Client Name", name: "name", type: "text", required: true },
         { label: "Phone", name: "phone", type: "tel", required: true },
         { label: "Email", name: "email", type: "email", required: false },
         { label: "PAN", name: "pan", type: "text", required: false },
@@ -14,6 +14,7 @@ const ClientModal = ({ isOpen = false, onClose, clientData, onSave, readonly = f
         { label: "Notes", name: "notes", type: "textarea", required: false },
         { label: "Status", name: "status", type: "toggle", required: false, values: ["Inactive", "Active"] }
     ];
+
     const [data, setData] = useState<ClientData>(clientData ?? defaultClientData);
 
     useEffect(() => {
@@ -25,8 +26,8 @@ const ClientModal = ({ isOpen = false, onClose, clientData, onSave, readonly = f
     }, [clientData]);
 
     if (!isOpen) {
-        return null
-    };
+        return null;
+    }
 
     return (
         <Modal<ClientData>
@@ -38,7 +39,7 @@ const ClientModal = ({ isOpen = false, onClose, clientData, onSave, readonly = f
                 onSave(data);
                 onClose();
             }}
-            title={clientData === undefined ? "Add New Service" : readonly ? "Service Details" : "Edit Service"}
+            title={clientData === undefined ? "Add New Client" : readonly ? "Client Details" : "Edit Client"}
             readonly={readonly}
         />
     );

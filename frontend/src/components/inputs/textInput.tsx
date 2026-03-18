@@ -5,7 +5,9 @@ const TextInput = ({ label, required, onChange, value, disabled, placeholder, ty
     return (
         <div>
             {label &&
-                <label className={`${classes.label} ${disabled ? "text-gray-500" : ""}`}>{label} {required && <span className="text-red-900">*</span>}</label>
+                <label className={`${classes.label} ${disabled ? "text-gray-500" : ""}`}>
+                    {label} {required && <span className="text-red-900">*</span>}
+                </label>
             }
             <input
                 value={value}
@@ -13,7 +15,7 @@ const TextInput = ({ label, required, onChange, value, disabled, placeholder, ty
                 placeholder={placeholder}
                 required={required}
                 type={type}
-                className={classes.input}
+                className={`${classes.input} px-2 lg:px-3 h-9 md:h-10 xl:h-11 text-xs md:text-sm xl:text-base`}
                 disabled={disabled}
                 title={value}
             />

@@ -16,15 +16,14 @@ const ServiceModal = ({ isOpen = false, onClose, serviceData, onSave, readonly =
     const [data, setData] = useState<ServiceData>(
         serviceData ?? defaultServiceData
     );
-
     useEffect(() => {
         if (serviceData) {
             setData(serviceData);
-        } else {
+        } 
+        else {
             setData(defaultServiceData);
         }
     }, [serviceData]);
-
     return (
         <Modal<ServiceData>
             isOpen={isOpen}
@@ -34,8 +33,7 @@ const ServiceModal = ({ isOpen = false, onClose, serviceData, onSave, readonly =
             onSave={(data) => {
                 onSave(data);
                 onClose();
-            }
-            }
+            }}
             title={serviceData === undefined ? "Add New Service" : readonly ? "Service Details" : "Edit Service"}
             readonly={readonly}
         />

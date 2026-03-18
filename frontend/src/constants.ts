@@ -473,11 +473,11 @@ export const dashboardData: DashboardData = {
 export const classes = {
     primaryButton: "bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium cursor-pointer items-center flex disabled:cursor-default disabled:bg-gray-50",
     secondaryButton: "px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 cursor-pointer hover:bg-gray-50 disabled:cursor-default disabled:bg-gray-50",
-    input: "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-offset-0 disabled:focus:ring-0 disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-default",
+    input: "w-full px-1 py-1 lg:px-2 lg:py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-offset-0 disabled:focus:ring-0 disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-default",
     modalFooter: "flex justify-end gap-3 p-4 border-t border-gray-200 bg-emerald-50 rounded-b-xl",
     modalHeader: "p-4 border-b border-gray-200 flex items-center justify-between sticky top-0 h-16 bg-emerald-50 rounded-t-xl",
     label: "block text-sm font-medium text-black mb-1 disabled:text-gray-500",
-    columnHeader: "px-2 py-3 text-center font-semibold text-gray-600 uppercase"
+    columnHeader: "px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center font-semibold text-gray-600 uppercase"
 }
 
 export const chartColors: Record<ChartColorNames, string> = {
@@ -496,7 +496,6 @@ export const chartColors: Record<ChartColorNames, string> = {
 };
 
 export const STATUS: Status[] = ["All", "Active", "Inactive"];
-
 
 export const helpGuides: HelpGuides[] = [
     {
@@ -526,7 +525,6 @@ export const helpGuides: HelpGuides[] = [
             }
         ]
     },
-
     {
         id: "clients",
         title: "Manage Clients",
@@ -550,7 +548,6 @@ export const helpGuides: HelpGuides[] = [
             }
         ]
     },
-
     {
         id: "services",
         title: "Add Services",
@@ -574,7 +571,6 @@ export const helpGuides: HelpGuides[] = [
             }
         ]
     },
-
     {
         id: "reports",
         title: "View Reports",

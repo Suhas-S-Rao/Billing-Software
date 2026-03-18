@@ -1,22 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { classes } from "../../constants";
 import { createPortal } from "react-dom";
-
-type Option = {
-    id: string
-    value: string
-};
-
-type SearchableSelectProps = {
-    label?: string
-    required?: boolean
-    options: Option[]
-    value: string
-    onChange: (id: string) => void
-    placeholder?: string
-    disabled?: boolean
-    searchable?: boolean
-};
+import type { SearchableSelectProps } from "../../types";
 
 const SearchableSelect = ({ label, required, options, value, onChange, placeholder, disabled, searchable = false }: SearchableSelectProps) => {
     const [query, setQuery] = useState("");
@@ -40,11 +25,7 @@ const SearchableSelect = ({ label, required, options, value, onChange, placehold
     useEffect(() => {
         const handleClick = (e: MouseEvent) => {
             const target = e.target as Node;
-
-            if (
-                !containerRef.current?.contains(target) &&
-                !dropdownRef.current?.contains(target)
-            ) {
+            if (!containerRef.current?.contains(target) && !dropdownRef.current?.contains(target)) {
                 setOpen(false);
                 setQuery("");
             }
@@ -54,9 +35,7 @@ const SearchableSelect = ({ label, required, options, value, onChange, placehold
     }, []);
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (!open) {
-            return;
-        }
+        if (!open) return;
         if (e.key === "ArrowDown") {
             e.preventDefault();
             setHighlightIndex(prev => prev < filtered.length - 1 ? prev + 1 : 0);
@@ -76,7 +55,9 @@ const SearchableSelect = ({ label, required, options, value, onChange, placehold
     return (
         <div className="flex-1">
             {label &&
-                <label className={`${classes.label} ${disabled ? "text-gray-500" : ""}`}>{label} {required && <span className="text-red-900">*</span>}</label>
+                <label className={`${classes.label} ${disabled ? "text-gray-500" : ""}`}>
+                    {label} {required && <span className="text-red-900">*</span>}
+                </label>
             }
             <div ref={containerRef} className={`relative ${disabled ? "cursor-default" : "cursor-pointer"}`}>
                 <div
@@ -105,9 +86,9 @@ const SearchableSelect = ({ label, required, options, value, onChange, placehold
                             setHighlightIndex(-1);
                         }}
                         onKeyDown={handleKeyDown}
-                        className={`${classes.input}`}
+                        className={`${classes.input} h-9 md:h-10 xl:h-11 text-xs md:text-sm xl:text-base pr-8 md:pr-9 xl:pr-10`}
                     />
-                    <i className={`ri-arrow-down-s-line absolute right-3 top-1/2 -translate-y-1/2 ${disabled ? "text-gray-500" : "text-black"} text-lg transition-transform ${open ? "rotate-180" : ""}`} />
+                    <i className={`ri-arrow-down-s-line absolute right-2 md:right-3 top-1/2 -translate-y-1/2 text-sm md:text-base xl:text-lg ${disabled ? "text-gray-500" : "text-black"} transition-transform ${open ? "rotate-180" : ""}`} />
                 </div>
                 {open && !disabled &&
                     createPortal(
@@ -120,15 +101,16 @@ const SearchableSelect = ({ label, required, options, value, onChange, placehold
                                 width: dropdownPos.width,
                                 zIndex: 9999,
                             }}
-                            className="bg-white border border-gray-200 rounded-lg shadow-lg mt-1 max-h-60 overflow-auto"
+                            className="bg-white border border-gray-200 rounded-lg shadow-lg mt-1 max-h-52 md:max-h-60 xl:max-h-72 overflow-auto"
                         >
                             {filtered.length === 0 && (
-                                <div className="px-3 py-2 text-gray-500 text-sm"> No results </div>
+                                <div className="px-2 md:px-3 py-2 text-gray-500 text-xs md:text-sm xl:text-base">
+                                    No results
+                                </div>
                             )}
                             {filtered.map((option, index) => {
                                 const isSelected = option.id === value;
                                 const isActive = index === highlightIndex;
-
                                 return (
                                     <div
                                         key={option.id}
@@ -138,7 +120,7 @@ const SearchableSelect = ({ label, required, options, value, onChange, placehold
                                             setQuery("");
                                             setOpen(false);
                                         }}
-                                        className={`px-3 py-2 text-sm cursor-pointer ${isActive ? "bg-emerald-50" : ""} ${isSelected ? "font-semibold text-emerald-600 bg-emerald-100" : ""} hover:bg-gray-100`}
+                                        className={`px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm xl:text-base cursor-pointer ${isActive ? "bg-emerald-50" : ""} ${isSelected ? "font-semibold text-emerald-600 bg-emerald-100" : ""} hover:bg-gray-100`}
                                     >
                                         {option.value}
                                     </div>
@@ -152,7 +134,5 @@ const SearchableSelect = ({ label, required, options, value, onChange, placehold
         </div>
     );
 };
-
-
 
 export default SearchableSelect;

@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { api } from "../api/api";
+import TableFilters from "../components/tableFilters";
 import { classes } from "../constants";
 import { useData } from "../context/dataContext";
 import ClientModal from "../modals/client";
 import type { ClientData, Status } from "../types";
-import TableFilters from "../components/tableFilters";
 
 const Clients = () => {
     const [isClientModalOpen, setIsClientModalOpen] = useState<boolean>(false);
@@ -50,13 +50,13 @@ const Clients = () => {
                 <TableFilters
                     searchText={search}
                     onSearchInput={(searchText) => setSearch(searchText)}
-                    placeholder="Search clients by Name, Address, Phone, PAN , GSTIN..."
+                    placeholder="Search clients by Name, Address, Phone, PAN, GSTIN..."
                     status={statusFilter}
                     onStatusChange={(status) => setStatusFilter(status)}
                     addBtnLabel="Add Client"
                     onBtnClick={() => setIsClientModalOpen(true)}
                 />
-                <div className="max-h-[750px] overflow-y-auto">
+                <div className="max-h-[500px] md:max-h-[650px] xl:max-h-[750px] overflow-y-auto">
                     <table className="w-full text-sm">
                         <thead className="sticky top-0 bg-emerald-50 border-b border-gray-200">
                             <tr>
@@ -107,13 +107,8 @@ const Clients = () => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td
-                                        colSpan={7}
-                                        className="px-6 py-5 text-center text-gray-500 text-sm"
-                                    >
-                                        {clients.length === 0
-                                            ? "No clients found"
-                                            : "No results match your search"}
+                                    <td colSpan={7}className="px-6 py-5 text-center text-gray-500 text-sm">
+                                        {clients.length === 0? "No clients found": "No results match your search"}
                                     </td>
                                 </tr>
                             )}
