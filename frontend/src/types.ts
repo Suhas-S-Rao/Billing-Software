@@ -99,10 +99,12 @@ export type InvoiceStatus =
 
 export type PaymentMode =
     | "Cash"
-    | "Bank Transfer"
+    | "BankTransfer"
     | "UPI"
     | "Card"
     | "Cheque";
+
+export type DiscountType = "PERCENT" | "INR";
 
 export type InvoiceItem = {
     id: string
@@ -110,7 +112,7 @@ export type InvoiceItem = {
     description?: string
     quantity: number
     price: number
-    discountType: "%" | "₹"
+    discountType: DiscountType
     discount: number
     taxableAmt: number
     cgst: number
@@ -213,7 +215,7 @@ export type CompanySettings = {
     email?: string
     gstin?: string
     pan?: string
-    logo?: string
+    logo: string
 }
 
 export type ModalFields<T> = {
@@ -275,7 +277,7 @@ export type SearchableSelectProps = {
     label?: string
     required?: boolean
     options: Option[]
-    value: string
+    value?: string
     onChange: (id: string) => void
     placeholder?: string
     disabled?: boolean
@@ -333,3 +335,16 @@ export type TableFilterProps = {
     onStatusChange: (status: Status) => void
     onBtnClick: () => void
 }
+
+export type ConfirmButton = {
+    label: string;
+    onClick: () => void;
+    variant?: "primary" | "secondary" | "danger";
+};
+
+export type ConfirmModalProps = {
+    isOpen: boolean;
+    header: string;
+    message: string;
+    buttons: ConfirmButton[];
+};

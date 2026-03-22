@@ -12,7 +12,7 @@ const UploadImage = ({ label, required, onChange, previewSize = "h-36", preview,
             <div className="flex flex-col gap-2 md:gap-3 xl:gap-4 w-max">
                 {preview && (
                     <img
-                        src={`${preview}?v=${Date.now()}`}
+                        src={preview}
                         className={`${previewSize} md:h-40 xl:h-44 ${disabled ? "opacity-50" : "opacity-100"} max-w-full object-contain border rounded-lg p-1`}
                         alt="Preview"
                     />

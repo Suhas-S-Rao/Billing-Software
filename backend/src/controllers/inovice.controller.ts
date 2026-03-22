@@ -1,15 +1,15 @@
 import { Request, Response } from "express";
-import * as serviceService from "../services/service.service";
+import * as invoiceService from "../services/invoice.service";
 
 type Params = {
-  id: string;
+    id: string;
 };
 
 export const getInvoices = async (req: Request, res: Response) => {
     try {
-        const clients = await serviceService.getServices();
-        res.json(clients);
-    } 
+        const invoices = await invoiceService.getInvoices();
+        res.json(invoices);
+    }
     catch (error) {
         console.error(error);
         res.status(500).json(error);
@@ -18,9 +18,9 @@ export const getInvoices = async (req: Request, res: Response) => {
 
 export const getInvoice = async (req: Request<Params>, res: Response) => {
     try {
-        const client = await serviceService.getService(req.params.id);
-        res.json(client);
-    } 
+        const invoice = await invoiceService.getInvoice(req.params.id);
+        res.json(invoice);
+    }
     catch (error) {
         console.error(error);
         res.status(500).json(error);
@@ -29,9 +29,9 @@ export const getInvoice = async (req: Request<Params>, res: Response) => {
 
 export const createInvoice = async (req: Request, res: Response) => {
     try {
-        const client = await serviceService.createService(req.body);
-        res.json(client);
-    } 
+        const invoice = await invoiceService.createInvoices(req.body);
+        res.json(invoice);
+    }
     catch (error) {
         console.error(error);
         res.status(500).json(error);
@@ -40,9 +40,9 @@ export const createInvoice = async (req: Request, res: Response) => {
 
 export const updateInvoice = async (req: Request<Params>, res: Response) => {
     try {
-        const client = await serviceService.updateService(req.params.id, req.body);
-        res.json(client);
-    } 
+        const invoice = await invoiceService.updateInvoice(req.params.id, req.body);
+        res.json(invoice);
+    }
     catch (error) {
         console.error(error);
         res.status(500).json(error);

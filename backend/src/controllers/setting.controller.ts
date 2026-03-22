@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import * as settingService from "../services/setting.service";
 import fs from "fs";
 import path from "path";
-import { backupDatabase } from "../backup";
+import backupDatabase from "../backup";
 
 type Params = {
     id: string;

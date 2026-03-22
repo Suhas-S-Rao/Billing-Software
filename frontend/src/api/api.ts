@@ -1,118 +1,70 @@
-import type { ClientData, CompanySettings, PrintSettings, ServiceData } from "../types";
+import { BASE_URL } from "../constants";
+import type { ClientData, CompanySettings, InvoiceData, PrintSettings, ServiceData } from "../types";
 
-export const BASE_URL = "http://localhost:5000";
+const request = async <T>(url: string, options?: RequestInit): Promise<T> => {
+    const res = await fetch(`${BASE_URL}${url}`, {
+        headers: {
+            "Content-Type": "application/json",
+            ...(options?.headers || {})
+        },
+        ...options
+    });
+    if (!res.ok) {
+        const errorText = await res.text();
+        throw new Error(errorText || "API Error");
+    }
+    return res.json();
+};
 
 export const api = {
-    getClients: async () => {
-        const res = await fetch(`${BASE_URL}/clients`);
-        return res.json();
-    },
+    // CLIENTS
+    getClients: () => request<ClientData[]>(`/clients`),
+    createClient: (data: ClientData) => request<ClientData>(`/clients`, { method: "POST", body: JSON.stringify(data) }),
+    updateClient: (data: ClientData) => request<ClientData>(`/clients/${data.id}`, { method: "PUT", body: JSON.stringify(data) }),
 
-    createClient: async (data: ClientData) => {
-        const res = await fetch(`${BASE_URL}/clients`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        });
-        return res.json();
-    },
+    // SERVICES
+    getServices: () => request<ServiceData[]>(`/services`),
+    createService: (data: ServiceData) => request<ServiceData>(`/services`, { method: "POST", body: JSON.stringify(data) }),
+    updateService: (data: ServiceData) => request<ServiceData>(`/services/${data.id}`, { method: "PUT", body: JSON.stringify(data) }),
 
-    updateClient: async (data: ClientData) => {
-        const res = await fetch(`${BASE_URL}/clients/${data.id}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        });
-        return res.json();
-    },
+    // SETTINGS
+    getPrintSettings: () => request<PrintSettings[]>(`/settings/printSettings`),
+    updatePrintSettings: (data: PrintSettings) => request<PrintSettings>(`/settings/printSettings/${data.id}`, { method: "PUT", body: JSON.stringify(data) }),
 
-    getServices: async () => {
-        const res = await fetch(`${BASE_URL}/services`);
-        return res.json();
-    },
+    getCompanySettings: () => request<CompanySettings>(`/settings/companySettings`),
+    updateCompanySettings: (data: CompanySettings) => request<CompanySettings>(`/settings/companySettings`, { method: "PUT", body: JSON.stringify(data) }),
 
-    createService: async (data: ServiceData) => {
-        const res = await fetch(`${BASE_URL}/services`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        });
-        return res.json();
-    },
+    // INVOICES
+    getInvoices: () => request<InvoiceData[]>(`/invoices`),
+    createInvoice: (data: InvoiceData) => request<InvoiceData>(`/invoices`, { method: "POST", body: JSON.stringify(data) }),
+    updateInvoice: (data: InvoiceData) => request<InvoiceData>(`/invoices/${data.id}`, { method: "PUT", body: JSON.stringify(data) }),
 
-    updateService: async (data: ServiceData) => {
-        const res = await fetch(`${BASE_URL}/services/${data.id}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        });
-        return res.json();
-    },
-
-    getPrintSettings: async () => {
-        const res = await fetch(`${BASE_URL}/settings/printSettings`);
-        return res.json();
-    },
-
-    updatePrintSettings: async (data: PrintSettings) => {
-        const res = await fetch(`${BASE_URL}/settings/printSettings/${data.id}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        });
-        return res.json();
-    },
-
-    getCompanySettings: async () => {
-        const res = await fetch(`${BASE_URL}/settings/companySettings`);
-        return res.json();
-    },
-
-    updateCompanySettings: async (data: CompanySettings) => {
-        const res = await fetch(`${BASE_URL}/settings/companySettings`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        });
-        return res.json();
-    },
-
+    // UPLOAD 
     uploadImage: async (file: File, fileName?: string) => {
         const reader = new FileReader();
+
         return new Promise<string>((resolve, reject) => {
             reader.onload = async () => {
                 try {
-                    const res = await fetch(`${BASE_URL}/upload`, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify({
-                            fileName: fileName || file.name,
-                            fileData: reader.result
-                        })
-                    });
-                    const data = await res.json();
-                    resolve(data.fileName);
-                } 
+                    const res = await request<{ fileName: string }>(
+                        `/upload`,
+                        {
+                            method: "POST",
+                            body: JSON.stringify({
+                                fileName: fileName || file.name,
+                                fileData: reader.result
+                            })
+                        }
+                    );
+                    resolve(res.fileName);
+                }
                 catch (err) {
                     reject(err);
                 }
             };
+
             reader.onerror = reject;
             reader.readAsDataURL(file);
         });
-    },
+    }
 };

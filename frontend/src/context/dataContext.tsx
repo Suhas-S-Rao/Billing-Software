@@ -1,13 +1,18 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { api } from "../api/api";
-import type { ClientData, CompanySettings, PrintSettings, ServiceData } from "../types";
+import type { ClientData, CompanySettings, InvoiceData, PrintSettings, ServiceData } from "../types";
 type DataContextType = {
     clients: ClientData[]
+    setClients: Dispatch<SetStateAction<ClientData[]>>
     services: ServiceData[]
+    setServices: Dispatch<SetStateAction<ServiceData[]>>
+    invoices: InvoiceData[]
+    setInvoices: Dispatch<SetStateAction<InvoiceData[]>>
     printSettings: PrintSettings[]
     companySettings: CompanySettings
     refreshClients: () => void
     refreshServices: () => void
+    refreshInvoices: () => void
     refreshPrintSettings: () => void
     refreshCompanySettings: () => void
 };
@@ -18,6 +23,7 @@ export const DataProvider = ({ children }: { children: React.ReactNode }) => {
     const [loading, setLoading] = useState(true);
     const [clients, setClients] = useState<ClientData[]>([]);
     const [services, setServices] = useState<ServiceData[]>([]);
+    const [invoices, setInvoices] = useState<InvoiceData[]>([]);
     const [printSettings, setPrintSettings] = useState<PrintSettings[]>([]);
     const [companySettings, setCompanySettings] = useState<CompanySettings>();
 
@@ -37,11 +43,16 @@ export const DataProvider = ({ children }: { children: React.ReactNode }) => {
         const data = await api.getCompanySettings();
         setCompanySettings(data);
     }
+    const refreshInvoices = async () => {
+        const data = await api.getInvoices();
+        setInvoices(data);
+    }
     useEffect(() => {
         const loadData = async () => {
             await Promise.all([
                 refreshClients(),
                 refreshServices(),
+                refreshInvoices(),
                 refreshPrintSettings(),
                 refreshCompanySettings()
             ]);
@@ -55,11 +66,16 @@ export const DataProvider = ({ children }: { children: React.ReactNode }) => {
         <DataContext.Provider
             value={{
                 clients,
+                setClients,
                 services,
+                setServices,
+                invoices,
+                setInvoices,
                 printSettings,
                 companySettings: companySettings!,
                 refreshClients,
                 refreshServices,
+                refreshInvoices,
                 refreshPrintSettings,
                 refreshCompanySettings
             }}

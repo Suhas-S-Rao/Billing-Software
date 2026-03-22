@@ -101,7 +101,7 @@ const SearchableSelect = ({ label, required, options, value, onChange, placehold
                                 width: dropdownPos.width,
                                 zIndex: 9999,
                             }}
-                            className="bg-white border border-gray-200 rounded-lg shadow-lg mt-1 max-h-52 md:max-h-60 xl:max-h-72 overflow-auto"
+                            className="bg-white border border-gray-200 rounded-lg shadow-lg mt-1 max-h-52 md:max-h-60 xl:max-h-72 overflow-auto min-w-[25rem]"
                         >
                             {filtered.length === 0 && (
                                 <div className="px-2 md:px-3 py-2 text-gray-500 text-xs md:text-sm xl:text-base">

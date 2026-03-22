@@ -14,17 +14,24 @@ const Services = () => {
     const [selectedService, setSelectedService] = useState<ServiceData | undefined>();
     const [readonly, setReadonly] = useState(false);
 
-    const { services, refreshServices } = useData();
+    const { services, setServices } = useData();
 
     const onSave = async (serviceData: ServiceData) => {
         if (!serviceData.id) {
-            await api.createService(serviceData);
-        } else {
-            await api.updateService(serviceData);
+            const createdService = await api.createService(serviceData);
+            setServices(prev => [...prev, createdService]);
         }
-        await refreshServices();
+        else {
+            const updatedService = await api.updateService(serviceData);
+            setServices(prev =>
+                prev.map(service =>
+                    service.id === updatedService.id
+                        ? updatedService
+                        : service
+                )
+            );
+        }
     };
-
     const filteredServices = useMemo(() => {
         const q = search.trim().toLowerCase();
 

@@ -1,3 +1,5 @@
+import { BASE_IMAGE_URL } from "./constants";
+
 export const numberToWords = (amount: number): string => {
     const ones = [
         "", "One", "Two", "Three", "Four", "Five", "Six",
@@ -71,4 +73,8 @@ export const numberFormat = (num: number | string) => {
         })
     }
     return undefined;
+}
+
+export const getImageURL = (name: string) => {
+    return BASE_IMAGE_URL + name;
 }

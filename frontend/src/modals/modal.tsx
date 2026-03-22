@@ -139,7 +139,7 @@ const Modal = <T extends Record<string, any>>({ isOpen = false, onClose, data, f
 
                     {!readonly && (
                         <button type="submit" form="modal-form" className={`${classes.primaryButton} w-full md:w-auto`}>
-                            Save Service
+                            Save
                         </button>
                     )}
                 </div>

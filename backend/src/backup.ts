@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-export const backupDatabase = () => {
+const backupDatabase = () => {
     try {
         const dbPath = path.join(process.cwd(), "prisma", "deyaka.db");
         const backupDir = path.join(process.cwd(), "backup");
@@ -16,8 +16,10 @@ export const backupDatabase = () => {
                 fs.unlinkSync(path.join(backupDir, files[0]));
             }
         }
-    } 
+    }
     catch (err) {
         console.error("❌ Backup failed:", err);
     }
 }
+
+export default backupDatabase;

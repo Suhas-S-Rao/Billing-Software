@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Setup Wizard</title>
+    <link rel="stylesheet" href="./setup.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div id="app"></div>
+    </div>
+
+    <script>
+        let step = 1;
+
+        // ===== RENDER FUNCTION =====
+        function render() {
+            const app = document.getElementById("app");
+
+            if (step === 1) renderStep1(app);
+            if (step === 2) renderStep2(app);
+        }
+
+        // ===== STEP 1 =====
+        function renderStep1(app) {
+            app.innerHTML = `
+                <div class="step">Step 1 of 2</div>
+                <h2>Approval</h2>
+
+                <p>Please confirm to proceed with setup.</p>
+
+                <div class="checkbox">
+                    <input type="checkbox" id="approveCheck"/>
+                    <label for="approveCheck">I agree to proceed</label>
+                </div>
+
+                <button onclick="approve()">Continue</button>
+            `;
+        }
+
+        // ===== STEP 2 =====
+        function renderStep2(app) {
+            app.innerHTML = `
+                <div class="step">Step 2 of 2</div>
+                <h2>System Check</h2>
+
+                <div id="system" class="system-box loading">
+                    Checking system...
+                </div>
+
+                <ul id="checks" class="status-list"></ul>
+
+                <button id="nextBtn" disabled onclick="startApp()">
+                    Start Application
+                </button>
+            `;
+
+            runChecks();
+        }
+
+        // ===== APPROVAL =====
+        async function approve() {
+            const checked = document.getElementById("approveCheck").checked;
+
+            if (!checked) {
+                alert("Please approve to continue");
+                return;
+            }
+
+            step = 2;
+            render();
+        }
+
+        // ===== SYSTEM CHECK =====
+        async function runChecks() {
+            try {
+                const result = await window.electronAPI.app.runSystemCheck();
+
+                // ===== SYSTEM INFO =====
+                document.getElementById("system").innerHTML = `
+                    <strong>OS:</strong> ${result.system.os}<br/>
+                    <strong>RAM:</strong> ${result.system.ram}<br/>
+                    <strong>Storage:</strong> ${result.system.storage}<br/>
+                    <strong>Device ID:</strong> ${result.system.deviceId}
+                `;
+
+                const c = result.checks;
+                const list = document.getElementById("checks");
+
+                // ===== STATUS LIST (PRO UI) =====
+                list.innerHTML = `
+                    <li class="${c.db ? 'ok' : 'fail'}">
+                        <span>Database</span>
+                        <span class="badge">${c.db ? "OK" : "FAIL"}</span>
+                    </li>
+
+                    <li class="${c.port ? 'ok' : 'fail'}">
+                        <span>Port</span>
+                        <span class="badge">${c.port ? "OK" : "IN USE"}</span>
+                    </li>
+
+                    <li class="${c.folder ? 'ok' : 'fail'}">
+                        <span>App Folder</span>
+                        <span class="badge">${c.folder ? "READY" : "ERROR"}</span>
+                    </li>
+
+                    <li class="${c.write ? 'ok' : 'fail'}">
+                        <span>Write Access</span>
+                        <span class="badge">${c.write ? "OK" : "FAILED"}</span>
+                    </li>
+                `;
+
+                // ===== ENABLE BUTTON =====
+                if (c.db && c.port && c.folder && c.write) {
+                    document.getElementById("nextBtn").disabled = false;
+                }
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // ===== START APP =====
+        function startApp() {
+            window.electronAPI.app.startApp();
+        }
+
+        // ===== INIT =====
+        render();
+    </script>
+
+</body>
+
+</html>

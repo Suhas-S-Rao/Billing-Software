@@ -1,44 +1,50 @@
 import { useMemo, useState } from "react";
-import { classes, invoicesTemp } from "../constants";
+import { classes, invoiceStatusColor } from "../constants";
 import InvoiceModal from "../modals/invoice";
 import type { InvoiceData } from "../types";
 import { useData } from "../context/dataContext";
 import { numberFormat } from "../helper";
+import { api } from "../api/api";
 
 const Invoices = () => {
     const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
-    const [invoices, setInvoices] = useState<InvoiceData[]>(invoicesTemp);
     const [selectedInvoice, setSelectedInvoice] = useState<InvoiceData | undefined>();
     const [readonly, setReadonly] = useState(false);
     const [search, setSearch] = useState("");
 
-    const { clients } = useData();
+    const { clients, invoices, setInvoices } = useData();
 
-    const onSave = (invoice: InvoiceData) => {
-        if (!invoice.id) {
-            setInvoices(prev => [
-                ...prev,
-                { ...invoice, id: crypto.randomUUID() }
-            ]);
+    const onSave = async (invoicedata: InvoiceData) => {
+        if (!invoicedata.id) {
+            const createdInvoice = await api.createInvoice(invoicedata);
+            setInvoices(prev => [...prev, createdInvoice]);
         }
         else {
+            const updatedInvoice = await api.updateInvoice(invoicedata);
             setInvoices(prev =>
-                prev.map(x => (x.id === invoice.id ? invoice : x))
+                prev.map(invoice =>
+                    invoice.id === updatedInvoice.id
+                        ? updatedInvoice
+                        : invoice
+                )
             );
         }
     };
 
     const clientNameById = new Map(clients.map(x => [x.id ?? "", x.name]));
 
-    const filteredInvoice = useMemo(() => {
+    const filteredInvoices = useMemo(() => {
         const q = search.trim().toLowerCase();
-        if (!q) return invoices;
 
-        return invoices.filter((invoice) =>
-            clientNameById.get(invoice.clientId)?.toLowerCase().includes(q) ||
-            invoice.status.toLowerCase().includes(q)
-        );
-    }, [search, invoices, clients]);
+        return invoices.filter((inv) =>
+        (!q ||
+            inv.number.toLowerCase().includes(q) ||
+            clientNameById.get(inv.clientId)?.toLowerCase().includes(q) ||
+            inv.status.toLowerCase().includes(q) ||
+            String(inv.total).includes(q) ||
+            new Date(inv.date).toLocaleDateString().toLowerCase().includes(q)
+        ));
+    }, [search, invoices]);
 
     const resetModal = () => {
         setIsInvoiceModalOpen(false);
@@ -89,22 +95,20 @@ const Invoices = () => {
                             </thead>
                             {/* Body */}
                             <tbody className="divide-y divide-gray-100">
-                                {filteredInvoice.length > 0 ? (
-                                    filteredInvoice.map(invoice => (
+                                {filteredInvoices.length > 0 ? (
+                                    filteredInvoices.map(invoice => (
                                         <tr key={invoice.id} className="hover:bg-gray-50 transition">
                                             <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 font-medium text-gray-800">
                                                 {clientNameById.get(invoice.clientId) || "-"}
                                             </td>
                                             <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center text-gray-600">
-                                                {invoice.id}
+                                                {invoice.number}
                                             </td>
                                             <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center text-gray-600">
-                                                {invoice.date.toLocaleDateString("en-GB")}
+                                                {new Date(invoice.date).toLocaleDateString("en-GB")}
                                             </td>
                                             <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center">
-                                                <span className={`px-2 md:px-2.5 py-0.5 md:py-1 rounded-full text-[10px] md:text-xs xl:text-sm font-semibold ${invoice.status === "Paid" ? "bg-emerald-500 text-white" : "bg-gray-200 text-gray-600"}`}>
-                                                    {invoice.status}
-                                                </span>
+                                                <div className={`rounded-full max-h-full p-2 text-center font-bold ${invoiceStatusColor[invoice.status]}`}>{invoice.status}</div>
                                             </td>
                                             <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center text-gray-600">
                                                 ₹{numberFormat(invoice.total)}
@@ -124,15 +128,17 @@ const Invoices = () => {
                                                     >
                                                         <i className="ri-eye-line text-base md:text-lg"></i>
                                                     </button>
-                                                    <button
-                                                        onClick={() => {
-                                                            setSelectedInvoice(invoice);
-                                                            setIsInvoiceModalOpen(true);
-                                                        }}
-                                                        className="p-1.5 md:p-2 rounded-md hover:bg-blue-50 text-blue-600 cursor-pointer"
-                                                    >
-                                                        <i className="ri-edit-line text-base md:text-lg"></i>
-                                                    </button>
+                                                    {invoice.status !== "Cancelled" &&
+                                                        <button
+                                                            onClick={() => {
+                                                                setSelectedInvoice(invoice);
+                                                                setIsInvoiceModalOpen(true);
+                                                            }}
+                                                            className="p-1.5 md:p-2 rounded-md hover:bg-blue-50 text-blue-600 cursor-pointer"
+                                                        >
+                                                            <i className="ri-edit-line text-base md:text-lg"></i>
+                                                        </button>
+                                                    }
                                                 </div>
                                             </td>
                                         </tr>

@@ -1,8 +1,7 @@
 import prisma from "../db/prisma";
-export const BASE_URL = "http://localhost:5000";
 
 export const getPrintSettings = async () => {
-    const printSettings = await prisma.invoiceSettings.findMany({
+    return prisma.invoiceSettings.findMany({
         select: {
             id: true,
             paperSize: true,
@@ -32,12 +31,6 @@ export const getPrintSettings = async () => {
         },
         orderBy: { createdOn: "asc" }
     });
-    if (!printSettings) return null;
-
-    return printSettings.map(printSet =>({
-        ...printSet, signature: printSet.signature ? `${BASE_URL}/uploads/${printSet.signature}` : ""
-    }));
-
 };
 
 export const updatePrintSetting = async (id: string, data: any) => {
@@ -47,9 +40,8 @@ export const updatePrintSetting = async (id: string, data: any) => {
     });
 };
 
-
 export const getCompanySettings = async () => {
-    const companySettings = await prisma.company.findFirst({
+    return prisma.company.findFirst({
         select: {
             name: true,
             address: true,
@@ -60,11 +52,6 @@ export const getCompanySettings = async () => {
             logo: true
         }
     });
-    if (!companySettings) return null;
-
-    return {
-        ...companySettings, logo: companySettings.logo ? `${BASE_URL}/uploads/${companySettings.logo}` : ""
-    };
 };
 
 export const updateCompanySetting = async (data: any) => {

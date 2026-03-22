@@ -1,0 +1,12 @@
+{
+  "name": "electron-app",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "electron ."
+  },
+  "dependencies": {
+    "electron": "^41.0.3",
+    "wait-on": "^9.0.4"
+  }
+}

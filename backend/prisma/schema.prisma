@@ -41,7 +41,7 @@ model Invoice {
   dueDate       DateTime
   clientId      String
   taxableAmt    Float
-  sgct          Float
+  sgst          Float
   cgst          Float
   igst          Float
   total         Float
@@ -128,7 +128,6 @@ enum DiscountType {
 
 enum InvoiceStatus {
   Draft
-  Sent
   Paid
   Partial
   Overdue
@@ -163,7 +162,6 @@ enum TitlePosition {
 
 model Company {
   id        String   @id @default("COMPANY")
-
   name      String
   address   String
   phone     String
@@ -174,4 +172,27 @@ model Company {
 
   createdOn DateTime @default(now())
   updatedOn DateTime @updatedAt
+}
+
+model InvoiceNumberFormat {
+  id          String   @id @default("INOVICE")
+  type        InvoiceFormatType
+  prefix      String?
+}
+
+enum InvoiceFormatType {
+  SEQ
+  YEAR
+  FY
+  MY
+  DATE
+  FYM
+  UUID
+}
+
+model InvoiceCounter {
+  id          String    @id @default(uuid())
+  key         String    @unique
+  value       Int
+  updatedAt   DateTime  @updatedAt
 }

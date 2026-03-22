@@ -9,19 +9,25 @@ import type { ClientData, Status } from "../types";
 const Clients = () => {
     const [isClientModalOpen, setIsClientModalOpen] = useState<boolean>(false);
     const [search, setSearch] = useState<string>("");
-    const [statusFilter, setStatusFilter] = useState<Status>("All");
+    const [statusFilter, setStatusFilter] = useState<Status>("Active");
     const [selectedClient, setSelectedClient] = useState<ClientData | undefined>();
     const [readonly, setReadonly] = useState<boolean>(false);
-    const { clients, refreshClients } = useData();
+    const { clients, setClients } = useData();
 
     const onSave = async (clientData: ClientData) => {
         if (!clientData.id) {
-            await api.createClient(clientData);
-            await refreshClients();
+            const createdClient = await api.createClient(clientData);
+            setClients(prev => [...prev, createdClient]);
         }
         else {
-            await api.updateClient(clientData);
-            await refreshClients();
+            const updatedClient = await api.updateClient(clientData);
+            setClients(prev =>
+                prev.map(client =>
+                    client.id === updatedClient.id
+                        ? updatedClient  
+                        : client
+                )
+            );
         }
     };
 
@@ -107,8 +113,8 @@ const Clients = () => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={7}className="px-6 py-5 text-center text-gray-500 text-sm">
-                                        {clients.length === 0? "No clients found": "No results match your search"}
+                                    <td colSpan={7} className="px-6 py-5 text-center text-gray-500 text-sm">
+                                        {clients.length === 0 ? "No clients found" : "No results match your search"}
                                     </td>
                                 </tr>
                             )}

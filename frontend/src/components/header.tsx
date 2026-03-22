@@ -1,4 +1,5 @@
 import { useData } from "../context/dataContext";
+import { getImageURL } from "../helper";
 
 const Header = () => {
     const { companySettings } = useData()
@@ -8,7 +9,7 @@ const Header = () => {
                 <div className="flex items-center justify-center h-full px-3 md:px-4 xl:px-6 gap-2 md:gap-4 xl:gap-5">
                     <div className="flex items-center">
                         <img
-                            src={`${companySettings.logo}?v=${Date.now()}`}
+                            src={`${getImageURL(companySettings.logo)}?v=${Date.now()}`}
                             alt="Company Logo"
                             className="h-8 md:h-9 xl:h-10 w-auto object-contain"
                         />

@@ -30,7 +30,7 @@ export const defaultInvoiceItem: InvoiceItem = {
     description: "",
     quantity: 1,
     price: 0,
-    discountType: "%",
+    discountType: "PERCENT",
     discount: 0,
     taxableAmt: 0,
     cgst: 0,
@@ -64,4 +64,11 @@ export const defaultPayment: Payment = {
     amount: 0,
     date: new Date,
     notes: ""
+}
+
+export const defaultConfirmationModalData = {
+    isOpen: false,
+    message: "",
+    header: "",
+    buttons: []
 }
