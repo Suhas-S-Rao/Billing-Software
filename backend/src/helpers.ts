@@ -1,3 +1,5 @@
+import { customAlphabet } from "nanoid";
+
 export function getFinancialYear(date: Date): string {
     const year = date.getFullYear();
     const month = date.getMonth() + 1;
@@ -70,3 +72,9 @@ export async function generateInvoiceNumber(tx: any, formatType: InvoiceFormatTy
             throw new Error("Invalid invoice format type");
     }
 }
+
+const nanoid = customAlphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 10);
+
+export const generateSupportId = () : string => {
+  return `SUP-${nanoid()}`;
+};

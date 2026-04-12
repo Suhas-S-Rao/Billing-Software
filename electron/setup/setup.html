@@ -1,0 +1,428 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Installer Pro • DEYAKA</title>
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://localhost:5000; connect-src 'self' http://localhost:* https:;" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+
+    <body class="bg-[#f8fafc] font-sans antialiased text-slate-900 select-none" spellcheck="false">
+        <div class="min-h-screen bg-[#f8fafc] flex items-center justify-center font-sans antialiased text-slate-900 select-none">
+            <div class="w-full max-w-5xl h-[100vh] bg-white rounded-lg shadow-lg shadow-indigo-100/50 border border-slate-200 overflow-hidden flex flex-row">
+                <div class="h-full w-56 bg-slate-50 border-r border-slate-100 p-8">
+                    <div class="flex flex-col justify-between gap-10 h-full">
+                        <div class="flex flex-col gap-10 h-full">
+                            <div class="flex items-center space-x-3 text-indigo-600">
+                                <i class="ri-shield-flash-fill text-3xl"></i>
+                                <span class="font-bold tracking-tight text-xl text-slate-800">Installer Pro</span>
+                            </div>
+                            <nav id="sideMenu" class="space-y-6"></nav>
+                        </div>
+                        <div class="text-xs text-slate-400 font-semibold">Version 1.0.0</div>
+                    </div>
+                </div>
+                <div class="flex-1 flex flex-col h-[100vh] w-full">
+                    <div id="stepHeader" class="px-6 pt-6 pb-2 animate-[fadeIn_0.4s_ease-out]"></div>
+                    <div id="progress-bar-container" class="hidden space-y-2 my-2 mx-5">
+                        <div class="w-full bg-gray-200 rounded-sm h-5 overflow-hidden">
+                            <div id="progress-bar" class="bg-indigo-500 h-full animate-pulse w-0 transition-all duration-500 ease-out flex flex-col items-end pr-2">
+                                <span id="progressPercentage" class="text-sm font-semibold text-white"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="stepBody" class="flex-1 gap-5 flex flex-col items-start justify-between p-5 overflow-y-auto">
+                        <div class="flex-1 gap-5 flex flex-col items-start overflow-y-auto w-full">
+                            <div id="step-1" class="hidden flex flex-1 flex-col justify-between w-full">
+                                <div>
+                                    <h2 class="text-xl font-semibold">Ready to Install</h2>
+                                    <p class="text-slate-500">Click Continue to start setup</p>
+                                </div>
+                                <label class="flex items-center space-x-4 p-5 bg-indigo-50/50 border-2 border-indigo-500/20 rounded-lg cursor-pointer hover:bg-indigo-50 transition-colors w-full">
+                                    <div class="w-6 h-6 rounded-full border-2 border-indigo-600 flex items-center justify-center">
+                                        <div class="w-3 h-3 bg-indigo-600 rounded-full"></div>
+                                    </div>
+                                    <span class="font-semibold text-indigo-900 text-lg">I approve this installation</span>
+                                </label>
+                            </div>
+                            <div id="step-2" class="hidden flex-col overflow-hidden">
+                                <div class="flex-1 overflow-y-auto p-5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-mono leading-relaxed text-slate-600 leading-[2rem]">
+                                    <div class="text-gray-900 text-sm leading-relaxed">
+                                        <h1 class="text-2xl font-bold mb-2">DEYAKA - TERMS OF SERVICE</h1>
+                                        <p class="text-sm"><b>Effective Date:</b> 31/03/2026</p>
+                                        <p class="text-sm mb-4"><b>Last Updated:</b> 30/03/2026</p>
+                                        <p class="mb-6">These Terms of Service ("Terms") govern your access to and use of the Deyaka Invoice Software ("Deyaka", "Software", "we", "us", or "our"). By installing, accessing, or using Deyaka, you agree to be legally bound by these Terms.</p>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">1. Eligibility and Acceptance</h2>
+                                            <p>You must be at least 18 years old or legally authorized to enter into agreements. By using Deyaka, you confirm:</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>You have full legal capacity</li>
+                                                <li>You are using the software for legitimate purposes</li>
+                                                <li>You agree to comply with applicable laws and regulations</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">2. Description of Service</h2>
+                                            <p>Deyaka is an invoicing and billing software designed to help users:</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Create and manage invoices</li>
+                                                <li>Track payments and financial records</li>
+                                                <li>Generate reports</li>
+                                                <li>Manage customer and business data</li>
+                                            </ul>
+                                            <p>We reserve the right to modify, suspend, or discontinue any part of the software at any time.</p>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">3. Licence and Access</h2>
+                                            <p>Subject to these Terms, Deyaka grants you a limited, revocable, non-exclusive, non-transferable licence to use the software.</p>
+                                            <p class="font-semibold">You may NOT:</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Copy, distribute, or resell the software</li>
+                                                <li>Reverse engineer or attempt to extract source code</li>
+                                                <li>Modify or create derivative works</li>
+                                                <li>Use the software for illegal or fraudulent activities</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">4. User Accounts and Security</h2>
+                                            <p>You are responsible for maintaining the confidentiality of your account credentials.</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Do not share your login details</li>
+                                                <li>You are responsible for all actions under your account</li>
+                                                <li>Notify us of unauthorized access</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">5. User Data and Ownership</h2>
+                                            <p>You retain ownership of all data entered into Deyaka.</p>
+                                            <p class="font-semibold">You are responsible for:</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Accuracy of invoices and records</li>
+                                                <li>Compliance with tax laws</li>
+                                                <li>Maintaining backups</li>
+                                            </ul>
+                                            <p>Deyaka does not access, monitor, or share your data except for system functionality.</p>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">6. Privacy</h2>
+                                            <p>We respect your privacy. Deyaka:</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Does not sell your data</li>
+                                                <li>Does not share data without consent</li>
+                                                <li>May collect minimal technical data for performance and licensing</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">7. Payments, Subscriptions, and Billing</h2>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Certain features require payment</li>
+                                                <li>All payments are non-refundable unless stated</li>
+                                                <li>Failure to pay may result in restricted access</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">8. Updates and Changes</h2>
+                                            <p>We may update or improve Deyaka at any time. Continued use means acceptance of changes.</p>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">9. Acceptable Use Policy</h2>
+                                            <p>You agree NOT to:</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Create fake or misleading invoices</li>
+                                                <li>Engage in fraud or illegal financial activities</li>
+                                                <li>Attempt to hack or disrupt the system</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">10. GST and Legal Compliance (India)</h2>
+                                            <p>Deyaka is a tool and does not guarantee compliance with GST or tax laws.</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>You are responsible for tax calculations and filings</li>
+                                                <li>Deyaka is not liable for penalties or errors</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">11. Third-Party Services</h2>
+                                            <p>Deyaka may integrate with third-party services. We are not responsible for their performance or reliability.</p>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">12. Disclaimer of Warranties</h2>
+                                            <p>Deyaka is provided "as is" without warranties of any kind.</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>No guarantee of error-free operation</li>
+                                                <li>No guarantee of uninterrupted service</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">13. Limitation of Liability</h2>
+                                            <p>To the maximum extent permitted by law, Deyaka shall not be liable for:</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Loss of profits or revenue</li>
+                                                <li>Data loss or corruption</li>
+                                                <li>Business interruption</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">14. Indemnification</h2>
+                                            <p>You agree to indemnify and hold harmless Deyaka from any claims arising from:</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Your misuse of the software</li>
+                                                <li>Violation of laws</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">15. Termination</h2>
+                                            <p>We may suspend or terminate access at any time if Terms are violated.</p>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">16. Intellectual Property</h2>
+                                            <p>All rights in Deyaka belong to its owner, including:</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Code</li>
+                                                <li>Design</li>
+                                                <li>Branding</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">17. Governing Law and Jurisdiction</h2>
+                                            <p>
+                                                These Terms are governed by the laws of India. All disputes will be subject to courts in:
+                                                <b> Mysuru </b>
+                                            </p>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">18. Force Majeure</h2>
+                                            <p>We are not liable for failures caused by:</p>
+                                            <ul class="list-disc pl-6 space-y-1">
+                                                <li>Natural disasters</li>
+                                                <li>Government actions</li>
+                                                <li>Internet or power failures</li>
+                                            </ul>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">19. Changes to Terms</h2>
+                                            <p>We may update these Terms at any time. Continued use means acceptance of updated Terms.</p>
+                                        </section>
+                                        <hr class="my-6" />
+                                        <section class="space-y-3">
+                                            <h2 class="text-xl font-semibold">20. Contact Information</h2>
+                                            <p>Email: suhassrao005@gmail.com<br />Product: Deyaka Invoice Software</p>
+                                        </section>
+                                    </div>
+                                </div>
+                                <label class="flex items-center space-x-3 cursor-pointer mt-4">
+                                    <input type="checkbox" id="termsCheckBox" class="w-5 h-5 rounded accent-indigo-600 cursor-pointer" onchange="onAgreeTerms(event.target.checked)" />
+                                    <span class="font-semibold text-slate-700">I agree to the terms and conditions</span>
+                                </label>
+                            </div>
+                            <div id="step-3" class="flex-col w-full hidden">
+                                <div class="relative">
+                                    <i class="ri-key-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></i>
+                                    <div class="relative w-full font-mono text-mb tracking-wider">
+                                        <div class="absolute inset-0 pl-16 pr-4 py-4 text-slate-300 pointer-events-none tracking-[0.75rem]"><span id="licenceSpaceText" class="invisible"></span><span id="licencePlaceholder"></span></div>
+                                        <input type="text" id="licenceInput" oninput="onLicenceInput(event.target.value)" class="relative w-full pl-16 pr-4 py-4 bg-transparent border border-slate-200 rounded-lg focus:border-indigo-500 outline-none text-slate-900 tracking-[0.75rem]" />
+                                    </div>
+                                </div>
+                                <div id="licenceError" class="hidden group relative mt-6 flex animate-in fade-in slide-in-from-top-2 duration-300 items-start gap-4 overflow-hidden rounded-xl border border-red-100 bg-white p-4 shadow-lg shadow-red-50/50">
+                                    <div class="absolute inset-y-0 left-0 w-1 bg-red-500"></div>
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600 transition-colors group-hover:bg-red-1000">
+                                        <i class="ri-error-warning-line text-xl leading-none"></i>
+                                    </div>
+                                    <div class="flex flex-col space-y-1">
+                                        <h3 class="text-sm font-bold tracking-tight text-red-900">Invalid Licence Key</h3>
+                                        <p class="text-xs leading-relaxed text-red-600/80">The key provided doesn't match our records. Please check your 16-character code and try again.</p>
+                                    </div>
+                                    <button class="ml-auto text-red-300 hover:text-red-500 transition-colors cursor-pointer" onclick="closeError()">
+                                        <i class="ri-close-line text-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="step-4" class="hidden flex-col w-full space-y-6">
+                                <div class="border border-slate-200 rounded-lg p-4 space-y-3">
+                                    <p class="text-sm font-semibold text-slate-700">System Information</p>
+                                    <div id="systemDetails" class="flex flex-col gap-x-12 gap-y-4 text-sm"></div>
+                                </div>
+                                <div class="border border-slate-200 rounded-lg p-4 space-y-3">
+                                    <p class="text-sm font-semibold text-slate-700">System Validation</p>
+                                    <div id="checkList" class="space-y-2 text-sm"></div>
+                                </div>
+                                <div class="border border-slate-200 rounded-lg p-4 space-y-4">
+                                    <p class="text-sm font-semibold text-slate-700">Database Setup</p>
+                                    <div class="space-y-3">
+                                        <p id="noDatabaseMsg" class="text-sm text-slate-600"></p>
+                                        <div id="dbWarningMsg" class="hidden border border-red-200 bg-red-50 rounded-lg p-4 flex gap-3">
+                                            <i class="ri-error-warning-line text-red-500 text-lg mt-0.5"></i>
+                                            <div>
+                                                <p class="text-sm font-semibold text-red-700">Warning: Data Loss Risk</p>
+                                                <p class="text-xs text-red-600 mt-1">Existing database will be permanently deleted. This action cannot be undone. Please ensure you have taken a backup before proceeding.</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col gap-2">
+                                            <label id="databaseSetup-existing" class="hidden items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer transition">
+                                                <input id="databaseSetupInput-existing" type="radio" name="dbChoice" onchange="onDatabaseSetupChange('existing')" />
+                                                <span class="text-sm text-slate-700">Use Existing Database</span>
+                                            </label>
+                                            <label id="databaseSetup-upload" class="flex items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer transition">
+                                                <input id="databaseSetupInput-upload" type="radio" name="dbChoice" onchange="onDatabaseSetupChange('upload')" />
+                                                <span class="text-sm text-slate-700">Restore from Backup</span>
+                                            </label>
+                                            <label id="databaseSetup-new" class="flex items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer transition">
+                                                <input id="databaseSetupInput-new" type="radio" name="dbChoice" onchange="onDatabaseSetupChange('new')" />
+                                                <span class="text-sm text-slate-700">Create New Database</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="step-5" class="hidden flex-col gap-5 w-full">
+                                <div id="invoiceDisableMessage" class="p-4 border border-amber-200 bg-amber-50 rounded-lg hidden">
+                                    <p class="text-sm text-amber-700 font-semibold">Invoice numbering will continue based on the existing database. This setting cannot be changed.</p>
+                                </div>
+                                <div id="invoiceFormatContainer">
+                                    <div class="flex items-center space-x-4 p-4 bg-indigo-50 rounded-lg mb-3">
+                                        <span class="text-sm font-bold text-indigo-700 uppercase">Prefix:</span>
+                                        <input id="invoicePrefixInput" type="text" placeholder="E.g. INV" oninput="onInvoicePrefixInput(event.target.value)" class="w-36 px-3 py-1.5 bg-white border-2 border-indigo-200 rounded-lg focus:border-indigo-500 outline-none font-bold tracking-widest text-indigo-600 font-mono" />
+                                    </div>
+                                    <div class="border border-slate-200 rounded-lg shadow-sm">
+                                        <table class="w-full text-left text-sm">
+                                            <thead class="stick top-0 bg-slate-50 border-b border-slate-100">
+                                                <tr>
+                                                    <th class="px-5 py-4 font-bold text-slate-600 uppercase tracking-tighter"></th>
+                                                    <th class="px-5 py-4 font-bold text-slate-600 uppercase tracking-tighter">Format</th>
+                                                    <th class="px-5 py-4 font-bold text-slate-600 uppercase tracking-tighter">Live Preview</th>
+                                                    <th class="px-5 py-4 font-bold text-slate-600 uppercase tracking-tighter text-right">Reset</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-slate-100">
+                                                <tr id="invoiceFormat-SEQ" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('SEQ')">
+                                                    <td class="px-5 py-4">
+                                                        <input id="invoiceFormat-SEQ-checkbox" type="radio" />
+                                                    </td>
+                                                    <td class="px-5 py-4 font-semibold">Simple Sequential</td>
+                                                    <td id="invoiceFormat-SEQ-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
+                                                    <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">No Reset</td>
+                                                </tr>
+                                                <tr id="invoiceFormat-YEAR" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('YEAR')">
+                                                    <td class="px-5 py-4">
+                                                        <input id="invoiceFormat-YEAR-checkbox" type="radio" />
+                                                    </td>
+                                                    <td class="px-5 py-4 font-semibold">Year + Sequence</td>
+                                                    <td id="invoiceFormat-YEAR-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
+                                                    <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">Yearly (Jan 1)</td>
+                                                </tr>
+                                                <tr id="invoiceFormat-FY" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('FY')">
+                                                    <td class="px-5 py-4">
+                                                        <input id="invoiceFormat-FY-checkbox" type="radio" />
+                                                    </td>
+                                                    <td class="px-5 py-4 font-semibold">Financial Year (India)</td>
+                                                    <td id="invoiceFormat-FY-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
+                                                    <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">Yearly (Apr 1)</td>
+                                                </tr>
+                                                <tr id="invoiceFormat-MY" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('MY')">
+                                                    <td class="px-5 py-4">
+                                                        <input id="invoiceFormat-MY-checkbox" type="radio" />
+                                                    </td>
+                                                    <td class="px-5 py-4 font-semibold">Month + Year</td>
+                                                    <td id="invoiceFormat-MY-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
+                                                    <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">Monthly</td>
+                                                </tr>
+                                                <tr id="invoiceFormat-DATE" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('DATE')">
+                                                    <td class="px-5 py-4">
+                                                        <input id="invoiceFormat-DATE-checkbox" type="radio" />
+                                                    </td>
+                                                    <td class="px-5 py-4 font-semibold">Date Based</td>
+                                                    <td id="invoiceFormat-DATE-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
+                                                    <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">Daily</td>
+                                                </tr>
+                                                <tr id="invoiceFormat-FYM" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('FYM')">
+                                                    <td class="px-5 py-4">
+                                                        <input id="invoiceFormat-FYM-checkbox" type="radio" />
+                                                    </td>
+                                                    <td class="px-5 py-4 font-semibold">Financial Year + Month</td>
+                                                    <td id="invoiceFormat-FYM-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
+                                                    <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">Daily</td>
+                                                </tr>
+                                                <tr id="invoiceFormat-UUID" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('UUID')">
+                                                    <td class="px-5 py-4">
+                                                        <input id="invoiceFormat-UUID-checkbox" type="radio" />
+                                                    </td>
+                                                    <td class="px-5 py-4 font-semibold">Unique ID Based</td>
+                                                    <td id="invoiceFormat-UUID-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
+                                                    <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">No Reset</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="step-6" class="w-full hidden flex-col gap-3">
+                                <label class="text-sm font-semibold text-slate-700 uppercase tracking-wide"> Optional </label>
+                                <div class="space-y-1">
+                                    <input id="usernameInput" type="text" placeholder="Username" oninput="onUsernameInput(event.target.value)" class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition" />
+                                    <p id="usernameErrorMsg" class="hidden text-xs text-red-500 ml-1"></p>
+                                </div>
+                                <div class="relative space-y-1">
+                                    <input id="newPasswordInput" type="password" placeholder="New Password" oninput="onPasswordInput(event.target.value)" class="w-full px-5 py-4 pr-12 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition" />
+                                    <i class="ri-eye-line absolute top-4 right-4 cursor-pointer text-lg text-slate-400 hover:text-emerald-500" onclick="onShowPasswordChange('newPasswordInput')"></i>
+                                    <p id="passwordErrorMsg" class="hidden text-xs text-red-500 ml-1"></p>
+                                </div>
+                                <div class="relative space-y-1">
+                                    <input id="confirmPasswordInput" type="password" placeholder="Confirm Password" oninput="onConfirmPasswordInput(event.target.value)" class="w-full px-5 py-4 pr-12 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition" />
+                                    <i class="ri-eye-line absolute top-4 right-4 cursor-pointer text-lg text-slate-400 hover:text-emerald-500" onclick="onShowPasswordChange('confirmPasswordInput')"></i>
+                                    <p id="confirmPasswordErrorMsg" class="hidden text-xs text-red-500 ml-1"></p>
+                                </div>
+                                <div class="flex items-center gap-3 px-2">
+                                    <input id="rememberUsername" type="checkbox" class="w-5 h-5 rounded-md border border-slate-300 accent-emerald-600 cursor-pointer" onchange="onRememberUsernameChange(event.target.checked)" />
+                                    <label for="rememberUsername" class="text-sm font-medium text-slate-700 cursor-pointer">Remember username on this device</label>
+                                </div>
+                                <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 flex flex-col items-start gap-2">
+                                    <p class="font-semibold text-emerald-900">Important Instructions</p>
+                                    <ul class="list-disc ml-4 text-sm text-emerald-700 space-y-1">
+                                        <li>Enter a new username and password to create one.</li>
+                                        <li>Username must be at least 3 characters.</li>
+                                        <li>Password must be at least 6 characters.</li>
+                                        <li>“Remember username” saves your username on this device for quicker access.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div id="step-7" class="w-full hidden flex-col gap-5">
+                                <div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="stepFooter" class="max-h-max p-5 bg-white border-t border-slate-100 flex justify-between items-center">
+                        <button id="stepBackBtn" onclick="handleBack()" class="group flex items-center space-x-2 px-6 py-3 rounded-lg font-bold transition-all cursor-pointer">
+                            <i class="ri-arrow-left-s-line text-xl group-hover:-translate-x-1 transition-transform"></i>
+                            <span>Back</span>
+                        </button>
+                        <button id="stepNextBtn" onclick="handleNext()" class="flex items-center space-x-3 px-10 py-4 rounded-lg font-bold text-white transition-all transform group cursor-pointer active:scale-95 shadow-xl disabled:bg-gray-500 disabled:pointer-events-none">
+                            <span id="stepNextBtnText">Continue</span>
+                            <i id="stepNextBtnIcon" class="ri-arrow-right-s-line text-xl group-hover:-translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="setup.js"></script>
+    </body>
+</html>

@@ -10,9 +10,9 @@ export const getServices = async () => {
             status: true,
             sgst: true,
             cgst: true,
-            igst: true
+            igst: true,
         },
-        orderBy: { createdOn: "desc" }
+        orderBy: { createdOn: "desc" },
     });
 };
 
@@ -26,21 +26,22 @@ export const getService = async (id: string) => {
             status: true,
             sgst: true,
             cgst: true,
-            igst: true
+            igst: true,
         },
-        where: { id }
+        where: { id },
     });
 };
 
 export const createService = async (data: any) => {
+    const { id, ...rest } = data;
     return prisma.service.create({
-        data
+        data: rest,
     });
 };
 
 export const updateService = async (id: string, data: any) => {
     return prisma.service.update({
         where: { id },
-        data
+        data,
     });
 };

@@ -51,7 +51,7 @@ const Modal = <T extends Record<string, any>>({ isOpen = false, onClose, data, f
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-3 md:p-4 xl:p-6">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-3 md:p-4 xl:p-6 mt-12">
             {/* Modal Container */}
             <div className="bg-white rounded-lg w-full max-w-[95vw] md:max-w-2xl xl:max-w-3xl shadow-xl flex flex-col max-h-[92vh] md:max-h-[90vh]">
                 {/* Header */}

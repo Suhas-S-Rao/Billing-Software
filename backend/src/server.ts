@@ -6,6 +6,7 @@ import clientRoutes from "./routes/client.routes";
 import invoicesRoutes from "./routes/invoice.routes";
 import serviceRoutes from "./routes/service.routes";
 import settingsRoutes from "./routes/setting.routes";
+import supportRoutes from "./routes/support.routes";
 import uploadRoutes from "./routes/upload.routes";
 import { updateOverdueInvoicesOnce } from "./services/invoiceStatus.service";
 
@@ -18,6 +19,7 @@ app.use("/clients", clientRoutes);
 app.use("/services", serviceRoutes);
 app.use("/invoices", invoicesRoutes);
 app.use("/settings", settingsRoutes);
+app.use("/support", supportRoutes);
 app.use("/upload", uploadRoutes);
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 

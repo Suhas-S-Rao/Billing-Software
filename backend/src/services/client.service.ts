@@ -11,9 +11,9 @@ export const getClients = async () => {
             gstin: true,
             address: true,
             notes: true,
-            status: true
+            status: true,
         },
-        orderBy: { createdOn: "desc" }
+        orderBy: { createdOn: "desc" },
     });
 };
 
@@ -28,21 +28,23 @@ export const getClient = async (id: string) => {
             gstin: true,
             address: true,
             notes: true,
-            status: true
+            status: true,
         },
-        where: { id }
+        where: { id },
     });
 };
 
 export const createClient = async (data: any) => {
+    const { id, ...rest } = data;
+
     return prisma.client.create({
-        data
+        data: rest,
     });
 };
 
 export const updateClient = async (id: string, data: any) => {
     return prisma.client.update({
         where: { id },
-        data
+        data,
     });
 };

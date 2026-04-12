@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { api } from "../api/api";
+import { useApi } from "../api/api";
 import TableFilters from "../components/tableFilters";
 import { classes } from "../constants";
 import { useData } from "../context/dataContext";
@@ -15,32 +15,21 @@ const Services = () => {
     const [readonly, setReadonly] = useState(false);
 
     const { services, setServices } = useData();
+    const api = useApi();
 
     const onSave = async (serviceData: ServiceData) => {
         if (!serviceData.id) {
             const createdService = await api.createService(serviceData);
-            setServices(prev => [...prev, createdService]);
-        }
-        else {
+            if (createdService) setServices((prev) => [createdService, ...prev]);
+        } else {
             const updatedService = await api.updateService(serviceData);
-            setServices(prev =>
-                prev.map(service =>
-                    service.id === updatedService.id
-                        ? updatedService
-                        : service
-                )
-            );
+            if (updatedService) setServices((prev) => prev.map((service) => (service.id === updatedService.id ? updatedService : service)));
         }
     };
     const filteredServices = useMemo(() => {
         const q = search.trim().toLowerCase();
 
-        return services.filter(service =>
-            (statusFilter === "All" || service.status === statusFilter) &&
-            (!q ||
-                service.name.toLowerCase().includes(q) ||
-                (service.description ?? "").toLowerCase().includes(q))
-        );
+        return services.filter((service) => (statusFilter === "All" || service.status === statusFilter) && (!q || service.name.toLowerCase().includes(q) || (service.description ?? "").toLowerCase().includes(q)));
     }, [search, services, statusFilter]);
 
     const resetModalData = () => {
@@ -53,15 +42,7 @@ const Services = () => {
         <>
             <div className="bg-white rounded-lg border border-gray-200">
                 {/* Filters */}
-                <TableFilters
-                    searchText={search}
-                    onSearchInput={(searchText) => setSearch(searchText)}
-                    placeholder="Search services by Name, Description..."
-                    status={statusFilter}
-                    onStatusChange={(status) => setStatusFilter(status)}
-                    addBtnLabel="Add Service"
-                    onBtnClick={() => setIsServiceModalOpen(true)}
-                />
+                <TableFilters searchText={search} onSearchInput={(searchText) => setSearch(searchText)} placeholder="Search services by Name, Description..." status={statusFilter} onStatusChange={(status) => setStatusFilter(status)} addBtnLabel="Add Service" onBtnClick={() => setIsServiceModalOpen(true)} />
                 {/* Table */}
                 <div className="max-h-[500px] md:max-h-[650px] xl:max-h-[750px] overflow-auto">
                     <div className="min-w-[1000px]">
@@ -82,30 +63,16 @@ const Services = () => {
                             {/* Body */}
                             <tbody className="divide-y divide-gray-100">
                                 {filteredServices.length > 0 ? (
-                                    filteredServices.map(service => (
+                                    filteredServices.map((service) => (
                                         <tr key={service.id} className="hover:bg-gray-50 transition">
-                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 font-medium text-gray-800">
-                                                {service.name}
-                                            </td>
-                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-gray-600 whitespace-pre-line">
-                                                {service.description || "-"}
-                                            </td>
-                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center font-medium text-gray-700">
-                                                ₹{numberFormat(service.price)}
-                                            </td>
+                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 font-semibold text-gray-800">{service.name}</td>
+                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-gray-600 whitespace-pre-line">{service.description || "-"}</td>
+                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center font-semibold text-gray-700">₹{numberFormat(service.price)}</td>
+                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center">{numberFormat(service.sgst)}</td>
+                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center">{numberFormat(service.cgst)}</td>
+                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center">{numberFormat(service.igst)}</td>
                                             <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center">
-                                                {numberFormat(service.sgst)}
-                                            </td>
-                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center">
-                                                {numberFormat(service.cgst)}
-                                            </td>
-                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center">
-                                                {numberFormat(service.igst)}
-                                            </td>
-                                            <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center">
-                                                <span className={`px-2 md:px-2.5 py-0.5 md:py-1 rounded-full text-[10px] md:text-xs xl:text-sm font-semibold ${service.status === "Active" ? "bg-emerald-500 text-white" : "bg-gray-200 text-gray-600"}`}>
-                                                    {service.status}
-                                                </span>
+                                                <span className={`px-2 md:px-2.5 py-0.5 md:py-1 rounded-full text-[10px] md:text-xs xl:text-sm font-semibold ${service.status === "Active" ? "bg-emerald-500 text-white" : "bg-gray-200 text-gray-600"}`}>{service.status}</span>
                                             </td>
                                             <td className="px-3 md:px-4 xl:px-6 py-2 md:py-3">
                                                 <div className="flex justify-center gap-1 md:gap-2 items-center">
@@ -141,20 +108,13 @@ const Services = () => {
                                     </tr>
                                 )}
                             </tbody>
-
                         </table>
                     </div>
                 </div>
             </div>
 
             {/* Modal */}
-            <ServiceModal
-                isOpen={isServiceModalOpen}
-                onClose={resetModalData}
-                onSave={onSave}
-                serviceData={selectedService}
-                readonly={readonly}
-            />
+            <ServiceModal isOpen={isServiceModalOpen} onClose={resetModalData} onSave={onSave} serviceData={selectedService} readonly={readonly} />
         </>
     );
 };

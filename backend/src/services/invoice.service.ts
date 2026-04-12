@@ -23,8 +23,8 @@ export const getInvoices = async () => {
                     cgst: true,
                     igst: true,
                     taxAmt: true,
-                    total: true
-                }
+                    total: true,
+                },
             },
             taxableAmt: true,
             sgst: true,
@@ -37,24 +37,24 @@ export const getInvoices = async () => {
                     mode: true,
                     amount: true,
                     date: true,
-                    notes: true
-                }
+                    notes: true,
+                },
             },
             amountPaid: true,
             balance: true,
-            status: true
+            status: true,
         },
-        orderBy: { createdOn: "desc" }
+        orderBy: { createdOn: "desc" },
     });
 
-    return invoices?.map(inv => ({
+    return invoices?.map((inv) => ({
         ...inv,
         date: inv.date.toISOString(),
         dueDate: inv.dueDate?.toISOString(),
-        payments: inv.payments.map(p => ({
+        payments: inv.payments.map((p) => ({
             ...p,
-            date: p.date.toISOString()
-        }))
+            date: p.date.toISOString(),
+        })),
     }));
 };
 
@@ -80,8 +80,8 @@ export const getInvoice = async (id: string) => {
                     cgst: true,
                     igst: true,
                     taxAmt: true,
-                    total: true
-                }
+                    total: true,
+                },
             },
             taxableAmt: true,
             sgst: true,
@@ -94,14 +94,14 @@ export const getInvoice = async (id: string) => {
                     mode: true,
                     amount: true,
                     date: true,
-                    notes: true
-                }
+                    notes: true,
+                },
             },
             amountPaid: true,
             balance: true,
-            status: true
+            status: true,
         },
-        where: { id }
+        where: { id },
     });
 };
 
@@ -109,7 +109,6 @@ export const createInvoices = async (data: any) => {
     return await prisma.$transaction(async (tx) => {
         const settings = await tx.invoiceNumberFormat.findFirst();
         if (!settings) throw new Error("Invoice settings not found");
-
 
         const invoiceNumber = await generateInvoiceNumber(tx, settings.type, settings.prefix);
         const { id, items, payments, number, ...invoiceData } = data;
@@ -123,23 +122,23 @@ export const createInvoices = async (data: any) => {
                     create: items.map((item: any) => {
                         const { id, ...rest } = item;
                         return rest;
-                    })
+                    }),
                 },
 
                 payments: payments?.length
                     ? {
-                        create: payments.map((payment: any) => {
-                            const { id, ...rest } = payment;
-                            return rest;
-                        })
-                    }
-                    : undefined
+                          create: payments.map((payment: any) => {
+                              const { id, ...rest } = payment;
+                              return rest;
+                          }),
+                      }
+                    : undefined,
             },
             include: {
                 client: true,
                 items: true,
-                payments: true
-            }
+                payments: true,
+            },
         });
     });
 };
@@ -150,72 +149,75 @@ export const updateInvoice = async (invoiceId: string, data: any) => {
 
         await tx.invoice.update({
             where: { id: invoiceId },
-            data: invoiceData
+            data: invoiceData,
         });
 
         const existingItems = await tx.invoiceItem.findMany({
-            where: { invoiceId }
+            where: { invoiceId },
         });
-
-        const existingItemIds = existingItems.map(i => i.id);
-        const incomingItemIds = items.filter((i: any) => i.id).map((i: any) => i.id);
-        const itemsToDelete = existingItemIds.filter(id => !incomingItemIds.includes(id));
+        const existingItemIds = existingItems.map((i) => i.id);
+        const incomingItemIds = items.map((i: any) => i.id);
+        const newItemIds = incomingItemIds.filter((x: any) => !existingItemIds.includes(x));
+        const updateItemIds = incomingItemIds.filter((x: any) => existingItemIds.includes(x));
+        const itemsToDelete = existingItemIds.filter((id) => !incomingItemIds.includes(id));
         if (itemsToDelete.length) {
             await tx.invoiceItem.deleteMany({
-                where: { id: { in: itemsToDelete } }
+                where: { id: { in: itemsToDelete } },
             });
         }
         for (const item of items) {
-            if (item.id) {
+            if (updateItemIds.includes(item.id)) {
                 const { id, ...rest } = item;
                 await tx.invoiceItem.update({
                     where: { id },
-                    data: rest
+                    data: rest,
                 });
             }
         }
-        const newItems = items.filter((i: any) => !i.id);
+        const newItems = items.filter((i: any) => newItemIds.includes(i.id));
         if (newItems.length) {
             await tx.invoiceItem.createMany({
                 data: newItems.map((item: any) => {
                     const { id, ...rest } = item;
                     return {
                         ...rest,
-                        invoiceId
+                        invoiceId,
                     };
-                })
+                }),
             });
         }
         const existingPayments = await tx.payment.findMany({
-            where: { invoiceId }
+            where: { invoiceId },
         });
-        const existingPaymentIds = existingPayments.map(p => p.id);
-        const incomingPaymentIds = payments.filter((p: any) => p.id).map((p: any) => p.id);
-        const paymentsToDelete = existingPaymentIds.filter(id => !incomingPaymentIds.includes(id));
+        const existingPaymentIds = existingPayments.map((p) => p.id);
+        const incomingPaymentIds = payments.map((p: any) => p.id);
+        const newPaymentIds = incomingPaymentIds.filter((x: any) => !existingPaymentIds.includes(x));
+        const updatePaymentIds = incomingPaymentIds.filter((x: any) => existingPaymentIds.includes(x));
+        const paymentsToDelete = existingPaymentIds.filter((id) => !incomingPaymentIds.includes(id));
         if (paymentsToDelete.length) {
             await tx.payment.deleteMany({
-                where: { id: { in: paymentsToDelete } }
+                where: { id: { in: paymentsToDelete } },
             });
         }
         for (const payment of payments) {
-            if (payment.id) {
+            if (updatePaymentIds.includes(payment.id)) {
                 const { id, ...rest } = payment;
                 await tx.payment.update({
                     where: { id },
-                    data: rest
+                    data: rest,
                 });
             }
         }
-        const newPayments = payments.filter((p: any) => !p.id);
+        const newPayments = payments.filter((i: any) => newPaymentIds.includes(i.id));
         if (newPayments.length) {
             await tx.payment.createMany({
                 data: newPayments.map((payment: any) => {
                     const { id, ...rest } = payment;
                     return {
                         ...rest,
-                        invoiceId
+                        invoiceId,
                     };
-                })
+                }),
             });
         }
         return await getInvoice(invoiceId);

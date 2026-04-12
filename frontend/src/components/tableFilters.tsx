@@ -36,7 +36,7 @@ const TableFilters = ({ status, addBtnLabel, searchText, placeholder, onSearchIn
                     className={`${classes.primaryButton} flex items-center px-3 md:px-4 xl:px-5 py-1.5 md:py-2`}
                 >
                     <i className="ri-add-line pr-1 md:pr-2 xl:pr-3 text-base md:text-lg xl:text-xl"></i>
-                    <span className="text-xs md:text-sm xl:text-base font-medium whitespace-nowrap">
+                    <span className="text-xs md:text-sm xl:text-base font-semibold whitespace-nowrap">
                         {addBtnLabel}
                     </span>
                 </button>

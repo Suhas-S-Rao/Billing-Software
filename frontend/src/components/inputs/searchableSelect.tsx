@@ -53,7 +53,7 @@ const SearchableSelect = ({ label, required, options, value, onChange, placehold
     };
 
     return (
-        <div className="flex-1">
+        <div className="flex-1 w-full">
             {label &&
                 <label className={`${classes.label} ${disabled ? "text-gray-500" : ""}`}>
                     {label} {required && <span className="text-red-900">*</span>}
@@ -88,7 +88,7 @@ const SearchableSelect = ({ label, required, options, value, onChange, placehold
                         onKeyDown={handleKeyDown}
                         className={`${classes.input} h-9 md:h-10 xl:h-11 text-xs md:text-sm xl:text-base pr-8 md:pr-9 xl:pr-10`}
                     />
-                    <i className={`ri-arrow-down-s-line absolute right-2 md:right-3 top-1/2 -translate-y-1/2 text-sm md:text-base xl:text-lg ${disabled ? "text-gray-500" : "text-black"} transition-transform ${open ? "rotate-180" : ""}`} />
+                    <i className={`ri-arrow-down-s-line absolute right-2 md:right-3 top-1/2 -translate-y-1/2 text-sm md:text-base xl:text-lg ${disabled ? "text-gray-500" : "text-gray-900"} transition-transform ${open ? "rotate-180" : ""}`} />
                 </div>
                 {open && !disabled &&
                     createPortal(

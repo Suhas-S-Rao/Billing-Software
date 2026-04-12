@@ -5,11 +5,15 @@ contextBridge.exposeInMainWorld("electronAPI", {
         minimize: () => ipcRenderer.send("minimize"),
         maximize: () => ipcRenderer.send("maximize"),
         close: () => ipcRenderer.send("close"),
-        isMaximized: () => ipcRenderer.invoke("isMaximized"),
+        print: () => ipcRenderer.send("print"),
     },
     app: {
-        saveAppData: () => ipcRenderer.invoke("save-app-data"),
+        saveAppData: (data) => ipcRenderer.invoke("save-app-data", data),
+        getLoginData: () => ipcRenderer.invoke("get-login-data"),
+        resetLoginData: (data) => ipcRenderer.invoke("reset-login-data", data),
+        getAppData: () => ipcRenderer.invoke("get-app-data"),
         runSystemCheck: () => ipcRenderer.invoke("system-check"),
-        startApp: () => ipcRenderer.invoke("start-app"),
-    }
+        loginSuccess: () => ipcRenderer.invoke("login-success"),
+        checkInternet: () => ipcRenderer.invoke("check-internet"),
+    },
 });

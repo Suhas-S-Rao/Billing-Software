@@ -1,4 +1,4 @@
-import type { ClientData, InvoiceData, InvoiceItem, Payment, ServiceData } from "./types";
+import type { ClientData, InvoiceData, InvoiceItem, Payment, ResetLoginData, ServiceData } from "./types";
 
 export const defaultClientData: ClientData = {
     id: "",
@@ -9,9 +9,8 @@ export const defaultClientData: ClientData = {
     gstin: "",
     address: "",
     notes: "",
-    status: "Active"
-}
-
+    status: "Active",
+};
 
 export const defaultServiceData: ServiceData = {
     id: "",
@@ -21,7 +20,7 @@ export const defaultServiceData: ServiceData = {
     status: "Active",
     sgst: 0,
     cgst: 0,
-    igst: 0
+    igst: 0,
 };
 
 export const defaultInvoiceItem: InvoiceItem = {
@@ -37,14 +36,14 @@ export const defaultInvoiceItem: InvoiceItem = {
     sgst: 0,
     igst: 0,
     taxAmt: 0,
-    total: 0
+    total: 0,
 };
 
 export const defaultInvoiceData: InvoiceData = {
     id: "",
     number: "",
-    date: new Date,
-    dueDate: new Date,
+    date: new Date(),
+    dueDate: undefined,
     clientId: "",
     items: [],
     status: "Draft",
@@ -55,20 +54,28 @@ export const defaultInvoiceData: InvoiceData = {
     cgst: 0,
     igst: 0,
     amountPaid: 0,
-    taxableAmt: 0
+    taxableAmt: 0,
 };
 
 export const defaultPayment: Payment = {
     id: "",
     mode: "Cash",
     amount: 0,
-    date: new Date,
-    notes: ""
-}
+    date: new Date(),
+    notes: "",
+};
 
 export const defaultConfirmationModalData = {
     isOpen: false,
     message: "",
     header: "",
-    buttons: []
-}
+    buttons: [],
+};
+
+export const defaultRestLoginData:ResetLoginData = {
+    currentUsername: "",
+    currentPassword: "",
+    newUsername: "",
+    newPassword: "",
+    rememberUsername: false,
+};

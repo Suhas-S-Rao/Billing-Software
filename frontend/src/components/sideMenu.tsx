@@ -22,7 +22,7 @@ const SideMenu = () => {
                         return (
                             <Link key={page.name} to={`/${page.name}`} className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors whitespace-nowrap ${activePage === page.name || (activePage === "" && page.name === "Dashboard") ? "bg-emerald-400 text-white" : "text-gray-700 hover:bg-emerald-50"}`}>
                                 <i className={`${page.icon} text-xl`}></i>
-                                <span className="text-sm font-medium">{page.name}</span>
+                                <span className="text-sm font-semibold">{page.name}</span>
                             </Link>
                         )
                     })}

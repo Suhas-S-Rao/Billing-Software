@@ -7,83 +7,83 @@ datasource db {
 }
 
 model Client {
-  id            String    @id @default(uuid())
-  name          String
-  phone         String
-  email         String
-  pan           String
-  gstin         String
-  address       String
-  notes         String
-  status        Status
-  createdOn     DateTime  @default(now())
-  modifiedOn    DateTime  @updatedAt
-  invoices      Invoice[]
+    id            String    @id @default(uuid())
+    name          String
+    phone         String
+    email         String
+    pan           String
+    gstin         String
+    address       String
+    notes         String
+    status        Status
+    createdOn     DateTime  @default(now())
+    modifiedOn    DateTime  @updatedAt
+    invoices      Invoice[]
 }
 
 model Service {
-  id            String   @id @default(uuid())
-  name          String
-  description   String
-  price         Float
-  sgst          Float @default(0)
-  cgst          Float @default(0)
-  igst          Float @default(0)
-  status        Status
-  createdOn     DateTime @default(now())
-  modifiedOn    DateTime @updatedAt
+    id            String   @id @default(uuid())
+    name          String
+    description   String
+    price         Float
+    sgst          Float @default(0)
+    cgst          Float @default(0)
+    igst          Float @default(0)
+    status        Status
+    createdOn     DateTime @default(now())
+    modifiedOn    DateTime @updatedAt
 }
 
 model Invoice {
-  id            String        @id @default(uuid())
-  number        String        @unique
-  date          DateTime
-  dueDate       DateTime
-  clientId      String
-  taxableAmt    Float
-  sgst          Float
-  cgst          Float
-  igst          Float
-  total         Float
-  amountPaid    Float
-  balance       Float
-  status        InvoiceStatus
-  createdOn     DateTime      @default(now())
-  modifiedOn    DateTime      @updatedAt
-  client        Client        @relation(fields: [clientId], references: [id])
-  items         InvoiceItem[]
-  payments      Payment[]
+    id            String        @id @default(uuid())
+    number        String        @unique
+    date          DateTime
+    dueDate       DateTime?
+    clientId      String
+    taxableAmt    Float
+    sgst          Float
+    cgst          Float
+    igst          Float
+    total         Float
+    amountPaid    Float
+    balance       Float
+    status        InvoiceStatus
+    createdOn     DateTime      @default(now())
+    modifiedOn    DateTime      @updatedAt
+    client        Client        @relation(fields: [clientId], references: [id])
+    items         InvoiceItem[]
+    payments      Payment[]
 }
 
 model InvoiceItem {
-  id            String       @id @default(uuid())
-  invoiceId     String
-  serviceName   String
-  description   String?
-  quantity      Int
-  price         Float
-  discountType  DiscountType @default(PERCENT)
-  discount      Float
-  taxableAmt    Float
-  sgst          Float
-  cgst          Float
-  igst          Float
-  taxAmt        Float
-  total         Float
-  createdOn     DateTime      @default(now())
-  modifiedOn    DateTime      @updatedAt
-  invoice       Invoice @relation(fields: [invoiceId], references: [id])
+    id            String       @id @default(uuid())
+    invoiceId     String
+    serviceName   String
+    description   String?
+    quantity      Int
+    price         Float
+    discountType  DiscountType @default(PERCENT)
+    discount      Float
+    taxableAmt    Float
+    sgst          Float
+    cgst          Float
+    igst          Float
+    taxAmt        Float
+    total         Float
+    createdOn     DateTime      @default(now())
+    modifiedOn    DateTime      @updatedAt
+    invoice       Invoice @relation(fields: [invoiceId], references: [id])
 }
 
 model Payment {
-  id            String      @id @default(uuid())
-  invoiceId     String
-  amount        Float
-  mode          PaymentMode
-  date          DateTime
-  notes         String?
-  createdOn     DateTime    @default(now())
-  invoice       Invoice     @relation(fields: [invoiceId], references: [id])
+    id            String      @id @default(uuid())
+    invoiceId     String
+    amount        Float
+    mode          PaymentMode
+    date          DateTime
+    notes         String?
+    createdOn     DateTime    @default(now())
+    invoice       Invoice     @relation(fields: [invoiceId], references: [id])
 }
 
 model InvoiceSettings {
@@ -95,6 +95,8 @@ model InvoiceSettings {
     marginBottom        Float
     marginLeft          Float
     marginRight         Float
+    font                String        @default("System UI")
+    billTitle           String        @default("TAX INVOICE")
     showHeader          Boolean       @default(true)
     showAddress         Boolean       @default(true)
     showPhone           Boolean       @default(true)
@@ -107,92 +109,99 @@ model InvoiceSettings {
     showClientAddress   Boolean       @default(true)
     showClientPhone     Boolean       @default(true)
     showClientEmail     Boolean       @default(true)
-    showFooter          Boolean       @default(true)
+    showFooterText      Boolean       @default(true)
     footerText          String?
-    showSignature       Boolean       @default(false)
+    showSignature       Boolean       @default(true)
     signature           String?
-    showPageNumber      Boolean       @default(true)
+    showBankDetails     Boolean       @default(true)
+    showUpiQRcode       Boolean       @default(true)
+    qrCodeType          String        @default("With Total")
     createdOn           DateTime      @default(now())
     updatedOn           DateTime      @updatedAt
 }
 
-enum Status {
-  Active
-  Inactive
-}
-
-enum DiscountType {
-  PERCENT
-  INR
-}
-
-enum InvoiceStatus {
-  Draft
-  Paid
-  Partial
-  Overdue
-  Cancelled
-}
-
-enum PaymentMode {
-  Cash
-  BankTransfer
-  UPI
-  Card
-  Cheque
-}
-
-enum LogoSize {
-  Small
-  Medium
-  Large
-}
-
-enum LogoPosition {
-  Left
-  Right
-}
-
-enum TitlePosition {
-  Left
-  Center
-  Right
-}
-
-
 model Company {
-  id        String   @id @default("COMPANY")
-  name      String
-  address   String
-  phone     String
-  email     String
-  gstin     String?
-  pan       String?
-  logo      String?
+    id          String   @id @default("COMPANY")
+    name        String
+    address     String
+    phone       String
+    email       String
+    gstin       String?
+    pan         String?
+    logo        String?
+    bank        String?
+    branch      String?
+    accountNo   String?
+    ifscCode    String?
+    upiId       String?
 
-  createdOn DateTime @default(now())
-  updatedOn DateTime @updatedAt
+    createdOn DateTime @default(now())
+    updatedOn DateTime @updatedAt
 }
 
 model InvoiceNumberFormat {
-  id          String   @id @default("INOVICE")
-  type        InvoiceFormatType
-  prefix      String?
-}
-
-enum InvoiceFormatType {
-  SEQ
-  YEAR
-  FY
-  MY
-  DATE
-  FYM
-  UUID
+    id          String   @id @default("INOVICE")
+    type        InvoiceFormatType
+    prefix      String?
 }
 
 model InvoiceCounter {
-  id          String    @id @default(uuid())
-  key         String    @unique
-  value       Int
-  updatedAt   DateTime  @updatedAt
+    id          String    @id @default(uuid())
+    key         String    @unique
+    value       Int
+    updatedAt   DateTime  @updatedAt
+}
+
+enum Status {
+    Active
+    Inactive
+}
+
+enum DiscountType {
+    PERCENT
+    INR
+}
+
+enum InvoiceStatus {
+    Draft
+    Paid
+    Unpaid
+    Partial
+    Overdue
+    Cancelled
+}
+
+enum PaymentMode {
+    Cash
+    BankTransfer
+    UPI
+    Card
+    Cheque
+}
+
+enum LogoSize {
+    Small
+    Medium
+    Large
+}
+
+enum LogoPosition {
+    Left
+    Right
+}
+
+enum TitlePosition {
+    Left
+    Center
+    Right
+}
+
+enum InvoiceFormatType {
+    SEQ
+    YEAR
+    FY
+    MY
+    DATE
+    FYM
+    UUID
 }

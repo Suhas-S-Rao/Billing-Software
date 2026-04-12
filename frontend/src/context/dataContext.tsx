@@ -1,67 +1,75 @@
 import { createContext, useContext, useEffect, useState, type Dispatch, type SetStateAction } from "react";
-import { api } from "../api/api";
+import { useApi } from "../api/api";
+import { useLoader } from "../hooks/useLoader";
+import { useToast } from "../hooks/useToast";
 import type { ClientData, CompanySettings, InvoiceData, PrintSettings, ServiceData } from "../types";
 type DataContextType = {
-    clients: ClientData[]
-    setClients: Dispatch<SetStateAction<ClientData[]>>
-    services: ServiceData[]
-    setServices: Dispatch<SetStateAction<ServiceData[]>>
-    invoices: InvoiceData[]
-    setInvoices: Dispatch<SetStateAction<InvoiceData[]>>
-    printSettings: PrintSettings[]
-    companySettings: CompanySettings
-    refreshClients: () => void
-    refreshServices: () => void
-    refreshInvoices: () => void
-    refreshPrintSettings: () => void
-    refreshCompanySettings: () => void
+    clients: ClientData[];
+    setClients: Dispatch<SetStateAction<ClientData[]>>;
+    services: ServiceData[];
+    setServices: Dispatch<SetStateAction<ServiceData[]>>;
+    invoices: InvoiceData[];
+    setInvoices: Dispatch<SetStateAction<InvoiceData[]>>;
+    printSettings: PrintSettings[];
+    companySettings: CompanySettings;
+    setCompanySettings: Dispatch<SetStateAction<CompanySettings | undefined>>;
+    setPrintSettings: Dispatch<SetStateAction<PrintSettings[]>>;
+    loadData: () => void;
 };
 
 const DataContext = createContext<DataContextType | null>(null);
 
 export const DataProvider = ({ children }: { children: React.ReactNode }) => {
-    const [loading, setLoading] = useState(true);
     const [clients, setClients] = useState<ClientData[]>([]);
     const [services, setServices] = useState<ServiceData[]>([]);
     const [invoices, setInvoices] = useState<InvoiceData[]>([]);
     const [printSettings, setPrintSettings] = useState<PrintSettings[]>([]);
     const [companySettings, setCompanySettings] = useState<CompanySettings>();
 
-    const refreshClients = async () => {
-        const data = await api.getClients();
-        setClients(data);
-    };
-    const refreshServices = async () => {
-        const data = await api.getServices();
-        setServices(data);
-    };
-    const refreshPrintSettings = async () => {
-        const data = await api.getPrintSettings();
-        setPrintSettings(data);
-    }
-    const refreshCompanySettings = async () => {
-        const data = await api.getCompanySettings();
-        setCompanySettings(data);
-    }
-    const refreshInvoices = async () => {
-        const data = await api.getInvoices();
-        setInvoices(data);
-    }
-    useEffect(() => {
-        const loadData = async () => {
-            await Promise.all([
-                refreshClients(),
-                refreshServices(),
-                refreshInvoices(),
-                refreshPrintSettings(),
-                refreshCompanySettings()
-            ]);
-            setLoading(false);
-        };
+    const api = useApi();
+    const toast = useToast();
+    const loader = useLoader();
 
+    const loadData = async () => {
+        let hasIssue = false;
+        await Promise.all([
+            api
+                .getClients()
+                .then((data) => data && setClients(data))
+                .catch(() => (hasIssue = true)),
+            api
+                .getServices()
+                .then((data) => data && setServices(data))
+                .catch(() => (hasIssue = true)),
+
+            api
+                .getInvoices()
+                .then((data) => data && setInvoices(data))
+                .catch(() => (hasIssue = true)),
+
+            api
+                .getPrintSettings()
+                .then((data) => data && setPrintSettings(data))
+                .catch(() => (hasIssue = true)),
+
+            api
+                .getCompanySettings()
+                .then((data) => data && setCompanySettings(data))
+                .catch(() => (hasIssue = true)),
+        ]).then(() => {
+            if (hasIssue) {
+                loader.show("Restart App");
+                toast.showToast("Please restart the application.", "error");
+            } else {
+                loader.hide("Restart App");
+            }
+        });
+    };
+
+    useEffect(() => {
         loadData();
     }, []);
-    if (loading) return null;
+
     return (
         <DataContext.Provider
             value={{
@@ -73,11 +81,9 @@ export const DataProvider = ({ children }: { children: React.ReactNode }) => {
                 setInvoices,
                 printSettings,
                 companySettings: companySettings!,
-                refreshClients,
-                refreshServices,
-                refreshInvoices,
-                refreshPrintSettings,
-                refreshCompanySettings
+                setCompanySettings,
+                setPrintSettings,
+                loadData,
             }}
         >
             {children}

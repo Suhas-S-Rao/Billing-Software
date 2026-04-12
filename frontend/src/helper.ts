@@ -1,17 +1,9 @@
 import { BASE_IMAGE_URL } from "./constants";
 
 export const numberToWords = (amount: number): string => {
-    const ones = [
-        "", "One", "Two", "Three", "Four", "Five", "Six",
-        "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
-        "Thirteen", "Fourteen", "Fifteen", "Sixteen",
-        "Seventeen", "Eighteen", "Nineteen"
-    ];
+    const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
 
-    const tens = [
-        "", "", "Twenty", "Thirty", "Forty",
-        "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"
-    ];
+    const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
 
     const twoDigits = (n: number): string => {
         if (n < 20) return ones[n];
@@ -22,11 +14,7 @@ export const numberToWords = (amount: number): string => {
         if (n === 0) return "";
         if (n < 100) return twoDigits(n);
 
-        return (
-            ones[Math.floor(n / 100)] +
-            " Hundred" +
-            (n % 100 ? " " + twoDigits(n % 100) : "")
-        );
+        return ones[Math.floor(n / 100)] + " Hundred" + (n % 100 ? " " + twoDigits(n % 100) : "");
     };
 
     const convert = (num: number): string => {
@@ -65,16 +53,19 @@ export const numberToWords = (amount: number): string => {
     return words + " Only";
 };
 
-export const numberFormat = (num: number | string) => {
+export const numberFormat = (num: number | string, decimalDigit:number = 2) => {
     if (num !== undefined && num !== null) {
         return num.toLocaleString("en-IN", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        })
+            minimumFractionDigits: decimalDigit,
+            maximumFractionDigits: decimalDigit,
+        });
     }
     return undefined;
-}
+};
 
-export const getImageURL = (name: string) => {
-    return BASE_IMAGE_URL + name;
-}
+export const getImageURL = (name: string | undefined) => {
+    if (name) {
+        return BASE_IMAGE_URL + name;
+    }
+    return "";
+};

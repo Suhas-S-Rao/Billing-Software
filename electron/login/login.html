@@ -1,0 +1,143 @@
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Login • DEYAKA</title>
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://localhost:5000; connect-src 'self' http://localhost:* https:;" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <style>
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            ::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: linear-gradient(to bottom, rgba(16, 185, 129, 0.6), rgba(16, 185, 129, 0.3));
+                border-radius: 16px;
+                border: 1px solid rgba(255, 255, 255, 0.8);
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: rgba(16, 185, 129, 0.8);
+            }
+        </style>
+    </head>
+    <body class="max-h-screen w-full flex relative overflow-hidden select-none" spellcheck="false" style="background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.25), transparent 40%), radial-gradient(circle at 80% 80%, rgba(5, 150, 105, 0.2), transparent 40%), linear-gradient(135deg, #022c22, #064e3b, #065f46)">
+        <div class="w-[40%] p-8 flex flex-col justify-between text-white relative" style="backdrop-filter: blur(8px); background: rgba(255, 255, 255, 0.02); border-right: 1px solid rgba(255, 255, 255, 0.08)">
+            <div class="z-10">
+                <div class="flex items-center gap-4">
+                    <div class="h-16 w-full flex items-center justify-center rounded-2xl" style="background: rgba(255, 255, 255, 0.08); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3)">
+                        <img src="./../../assets/Deyaka Logo.svg" class="h-12" style="filter: invert(1)" />
+                    </div>
+                </div>
+            </div>
+            <div class="z-10 max-w-lg">
+                <h1 class="text-6xl xl:text-7xl font-light leading-[1.05] tracking-tight text-emerald-50">
+                    Simplify your
+                    <span class="italic text-emerald-300 font-normal">billing</span>.
+                </h1>
+                <p class="mt-10 text-xl text-emerald-100/70 font-light leading-relaxed max-w-md">Manage invoices, track payments, and stay in control of your business finances - all in one place.</p>
+            </div>
+            <div class="z-10 text-sm font-light uppercase tracking-[0.2em] text-emerald-300/40">DEYAKA v1.0.0 • © 2026</div>
+        </div>
+        <div class="w-[60%] p-8 flex flex-col justify-center">
+            <div id="loginScreen" class="flex flex-col justify-between gap-2 max-w-md mx-auto w-full h-full p-8 rounded-[2.5rem]" style="background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.6)">
+                <div class="text-center">
+                    <h2 class="text-4xl font-bold text-slate-900 tracking-tight">Login to DEYAKA</h2>
+                    <p class="text-slate-500 mt-3 text-base font-medium">Access your billing dashboard</p>
+                </div>
+                <div class="flex flex-col justify-between gap-2 w-full h-full">
+                    <div class="space-y-2 group">
+                        <label class="text-sm font-semibold text-slate-600 ml-1 group-focus-within:text-emerald-600 transition">Username</label>
+                        <div class="relative mt-2">
+                            <i class="ri-user-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition"></i>
+                            <input id="username" type="text" placeholder="Enter your username" class="w-full pl-12 pr-5 py-4 rounded-xl text-slate-900 text-lg placeholder-slate-400 outline-none bg-slate-50/70 border border-slate-200 focus:bg-white focus:border-emerald-400 focus:shadow-[0_0_0_4px_rgba(16,185,129,0.15)] transition-all duration-300" oninput="onInput()" onkeydown="onKeyDown('loginScreen', event.key)" />
+                        </div>
+                    </div>
+                    <div class="space-y-2 group">
+                        <label class="text-sm font-semibold text-slate-600 ml-1 group-focus-within:text-emerald-600 transition">Password</label>
+                        <div class="relative mt-2">
+                            <i class="ri-lock-2-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition"></i>
+                            <input id="password" type="password" placeholder="Enter your password" class="w-full pl-12 pr-12 py-4 rounded-xl text-slate-900 text-lg placeholder-slate-400 outline-none bg-slate-50/70 border border-slate-200 focus:bg-white focus:border-emerald-400 focus:shadow-[0_0_0_4px_rgba(16,185,129,0.15)] transition-all duration-300" oninput="onInput()" onkeydown="onKeyDown('loginScreen', event.key)" />
+                            <i class="ri-eye-line absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition cursor-pointer" onclick="document.getElementById('password').type = 'text'"></i>
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button class="text-sm font-medium text-emerald-600 hover:text-emerald-700 hover:underline transition cursor-pointer" onclick="onForgotPasswordClick()">Forgot Password?</button>
+                    </div>
+                    <div id="loginError" class="invisible text-sm font-medium text-red-600 bg-red-50 border border-red-200 px-4 py-3 rounded-xl">Username and password do not match</div>
+                    <button class="w-full py-4 px-8 text-white font-semibold text-lg rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-700 cursor-pointer shadow-[0_15px_40px_-10px_rgba(16,185,129,0.5)] hover:shadow-[0_25px_60px_-10px_rgba(16,185,129,0.6)] hover:scale-[1.02] active:scale-[0.97] transition-all duration-300 flex items-center justify-center gap-3 group relative overflow-hidden" onclick="onLoginClick()">
+                        <span class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition duration-500"></span>
+                        Login
+                        <i class="ri-arrow-right-line transition-transform group-hover:translate-x-1"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="forgotScreen" class="hidden flex flex-col justify-between gap-2 max-w-md mx-auto w-full h-full p-8 rounded-[2.5rem]" style="background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.6)">
+                <div class="text-center">
+                    <h2 class="text-4xl font-bold text-slate-900 tracking-tight">Reset Access</h2>
+                    <p class="text-slate-500 mt-3 text-base font-medium">Enter your licence key to continue</p>
+                </div>
+                <div class="flex flex-col justify-between gap-2 w-full h-full">
+                    <div class="space-y-2 group">
+                        <label class="text-sm font-semibold text-slate-600 ml-1 group-focus-within:text-emerald-600 transition">Licence Key</label>
+                        <div class="relative">
+                            <i class="ri-key-2-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition z-50"></i>
+                            <div class="relative w-full font-mono text-mb bg-white rounded-lg">
+                                <div class="absolute inset-0 pl-10 pr-4 py-4 text-slate-300 pointer-events-none z-50 tracking-[0.35rem]"><span id="licenceSpaceText" class="invisible"></span><span id="licencePlaceholder"></span></div>
+                                <input type="text" id="licenceInput" oninput="onLicenceInput(event.target.value)" onkeydown="onKeyDown('forgotScreen', event.key)" class="relative w-full pl-10 pr-4 py-4 bg-transparent border border-slate-200 rounded-lg outline-none text-slate-900 tracking-[0.35rem] group-focus-within:text-emerald-500 focus:border-emerald-400 focus:shadow-[0_0_0_4px_rgba(16,185,129,0.15)] transition-all duration-300" />
+                            </div>
+                        </div>
+                    </div>
+                    <div id="licenceError" class="invisible text-sm font-medium text-red-600 bg-red-50 border border-red-200 px-4 py-3 rounded-xl tracking-[0.25rem]">Invalid licence key</div>
+                    <div class="flex flex-col gap-2">
+                        <button class="w-full py-4 px-8 mt-6 text-white font-semibold text-lg rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-700 cursor-pointer shadow-[0_15px_40px_-10px_rgba(16,185,129,0.5)] hover:shadow-[0_25px_60px_-10px_rgba(16,185,129,0.6)] hover:scale-[1.02] active:scale-[0.97] transition-all duration-300 flex items-center justify-center gap-3 group relative overflow-hidden" onclick="onVerifyLicenceClick()">Verify Licence</button>
+                        <button class="w-full text-sm text-slate-500 hover:text-slate-700 transition cursor-pointer" onclick="showLoginScreen()">Back to Login</button>
+                    </div>
+                </div>
+            </div>
+            <div id="resetScreen" class="hidden flex flex-col justify-between gap-2 max-w-md mx-auto w-full h-full p-8 rounded-[2.5rem]" style="background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.6)">
+                <div class="text-center">
+                    <h2 class="text-4xl font-bold text-slate-900 tracking-tight">Reset Password</h2>
+                    <p class="text-slate-500 mt-3 text-base font-medium">Set new login credentials</p>
+                </div>
+                <div class="flex flex-col justify-between gap-2 w-full h-full overflow-y-auto overflow-x-hidden">
+                    <div class="space-y-2 group">
+                        <label class="text-sm font-semibold text-slate-600 ml-1 group-focus-within:text-emerald-600 transition"> Username </label>
+                        <div class="relative mt-2">
+                            <i class="ri-user-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition"></i>
+                            <input id="resetUsername" type="text" placeholder="Enter username" class="w-full pl-12 pr-5 py-4 rounded-xl text-slate-900 text-lg placeholder-slate-400 outline-none bg-slate-50/70 border border-slate-200 focus:bg-white focus:border-emerald-400 focus:shadow-[0_0_0_4px_rgba(16,185,129,0.15)] transition-all duration-300" oninput="onCredentialInput()" onkeydown="onKeyDown('resetScreen', event.key)" />
+                        </div>
+                    </div>
+                    <div class="space-y-2 group">
+                        <label class="text-sm font-semibold text-slate-600 ml-1 group-focus-within:text-emerald-600 transition"> New Password </label>
+                        <div class="relative mt-2">
+                            <i class="ri-lock-2-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition"></i>
+                            <input id="newPassword" type="password" placeholder="Enter new password" class="w-full pl-12 pr-12 py-4 rounded-xl text-slate-900 text-lg placeholder-slate-400 outline-none bg-slate-50/70 border border-slate-200 focus:bg-white focus:border-emerald-400 focus:shadow-[0_0_0_4px_rgba(16,185,129,0.15)] transition-all duration-300" oninput="onCredentialInput()" onkeydown="onKeyDown('resetScreen', event.key)" />
+                            <i class="ri-eye-line absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition cursor-pointer" onclick="document.getElementById('newPassword').type = 'text'"></i>
+                        </div>
+                    </div>
+                    <div class="space-y-2 group">
+                        <label class="text-sm font-semibold text-slate-600 ml-1 group-focus-within:text-emerald-600 transition"> Confirm Password </label>
+                        <div class="relative mt-2">
+                            <i class="ri-lock-password-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition"></i>
+                            <input id="confirmPassword" type="password" placeholder="Confirm new password" class="w-full pl-12 pr-12 py-4 rounded-xl text-slate-900 text-lg placeholder-slate-400 outline-none bg-slate-50/70 border border-slate-200 focus:bg-white focus:border-emerald-400 focus:shadow-[0_0_0_4px_rgba(16,185,129,0.15)] transition-all duration-300" oninput="onCredentialInput()" onkeydown="onKeyDown('resetScreen', event.key)" />
+                            <i class="ri-eye-line absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition cursor-pointer" onclick="document.getElementById('confirmPassword').type = 'text'"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 mt-2">
+                        <input id="rememberUsername" type="checkbox" class="w-5 h-5 rounded-md border border-slate-300 text-emerald-600 accent-emerald-600 focus:ring-emerald-500 cursor-pointer transition" onchange="onRememberUsernameChange(event.target.checked)" />
+                        <label for="rememberUsername" class="text-sm text-slate-600 cursor-pointer"> Remember username on this device </label>
+                    </div>
+                    <div id="resetError" class="invisible text-sm font-medium text-red-600 bg-red-50 border border-red-200 px-4 py-3 rounded-xl"></div>
+                    <div class="flex flex-col gap-2">
+                        <button class="w-full py-4 px-8 text-white font-semibold text-lg rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-700 cursor-pointer shadow-[0_15px_40px_-10px_rgba(16,185,129,0.5)] hover:shadow-[0_25px_60px_-10px_rgba(16,185,129,0.6)] hover:scale-[1.02] active:scale-[0.97] transition-all duration-300 flex items-center justify-center gap-3 group relative overflow-hidden" onclick="onResetSaveClick()">Save</button>
+                        <button class="w-full text-sm text-slate-500 hover:text-slate-700 transition cursor-pointer" onclick="showLoginScreen()">Back to Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="login.js"></script>
+    </body>
+</html>

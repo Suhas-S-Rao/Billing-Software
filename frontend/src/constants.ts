@@ -1,40 +1,40 @@
-import type { ChartColorNames, DashboardData, FAQ, HelpGuides, InvoiceStatus, Page, PaymentMode, Status } from "./types";
+import type { ChartColorNames, ClientData, DashboardData, FAQ, HelpGuides, InvoiceData, InvoiceStatus, Page, PaymentMode, Status } from "./types";
 export const pages: Page[] = [
     {
         name: "Dashboard",
         icon: "ri-dashboard-line",
-        tagLine: "Welcome back! Here's your business overview"
+        tagLine: "Welcome back! Here's your business overview",
     },
     {
         name: "Clients",
         icon: "ri-user-line",
-        tagLine: "Manage your client database"
+        tagLine: "Manage your client database",
     },
     {
         name: "Services",
         icon: "ri-service-line",
-        tagLine: "Manage your service offerings"
+        tagLine: "Manage your service offerings",
     },
     {
         name: "Invoices",
         icon: "ri-file-list-line",
-        tagLine: "Create and manage invoices"
+        tagLine: "Create and manage invoices",
     },
     {
         name: "Reports",
         icon: "ri-bar-chart-line",
-        tagLine: "View business insights and analytics"
+        tagLine: "View business insights and analytics",
     },
     {
         name: "Settings",
         icon: "ri-settings-3-line",
-        tagLine: "Manage company details and system settings"
+        tagLine: "Manage company details and system settings",
     },
     {
         name: "Support",
         icon: "ri-customer-service-line",
-        tagLine: "Get help and contact support"
-    }
+        tagLine: "Get help and contact support",
+    },
 ];
 
 export const dashboardData: DashboardData = {
@@ -43,39 +43,43 @@ export const dashboardData: DashboardData = {
             title: "Total Clients",
             value: "0",
             icon: "ri-user-line",
-            color: "emerald"
+            color: "emerald",
         },
         {
             title: "Total Invoices",
             value: "0",
             icon: "ri-file-list-line",
-            color: "purple"
+            color: "purple",
         },
         {
             title: "Pending Payments",
-            value: "₹0" ,
+            value: "₹0",
             icon: "ri-time-line",
-            color: "amber"
+            color: "amber",
         },
         {
             title: "Monthly Income",
             value: "₹0",
             icon: "ri-money-rupee-circle-line",
-            color: "teal"
-        }
-    ]
-}
+            color: "teal",
+        },
+    ],
+};
 
 export const classes = {
-    primaryButton: "bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium cursor-pointer items-center flex disabled:cursor-default disabled:bg-gray-50",
-    secondaryButton: "px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 cursor-pointer hover:bg-gray-50 disabled:cursor-default disabled:bg-gray-50",
-    dangerButton: "bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium cursor-pointer items-center flex disabled:cursor-default disabled:bg-gray-50",
+    primaryButton: "bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer items-center flex disabled:cursor-default disabled:bg-gray-50",
+    secondaryButton: "px-4 py-2 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 cursor-pointer hover:bg-gray-50 disabled:cursor-default disabled:bg-gray-50",
+    dangerButton: "bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer items-center flex disabled:cursor-default disabled:bg-gray-50",
     input: "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-offset-0 disabled:focus:ring-0 disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-default",
     modalFooter: "flex justify-end gap-3 p-4 border-t border-gray-200 bg-emerald-50 rounded-b-xl",
     modalHeader: "p-4 border-b border-gray-200 flex items-center justify-between sticky top-0 h-16 bg-emerald-50 rounded-t-xl",
-    label: "block text-sm font-medium text-black mb-1 disabled:text-gray-500",
-    columnHeader: "px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center font-semibold text-gray-600 uppercase"
-}
+    label: "block text-sm font-semibold text-gray-900 mb-1 disabled:text-gray-500",
+    printLabel: "block text-sm font-semibold text-gray-900 mb-0.5",
+    printHeader: "block text-base font-semibold text-gray-900 mb-1",
+    columnHeader: "px-3 md:px-4 xl:px-6 py-2 md:py-3 text-center font-semibold text-gray-600 uppercase",
+    horizontalLine: "h-px self-stretch bg-gray-200",
+    verticalLine: "w-px self-stretch bg-gray-200",
+};
 
 export const chartColors: Record<ChartColorNames, string> = {
     navyBlue: "#1E3A8A",
@@ -89,7 +93,7 @@ export const chartColors: Record<ChartColorNames, string> = {
     rose: "#E11D48",
     pink: "#DB2777",
     violet: "#7C3AED",
-    indigo: "#4338CA"
+    indigo: "#4338CA",
 };
 
 export const STATUS: Status[] = ["All", "Active", "Inactive"];
@@ -103,25 +107,25 @@ export const helpGuides: HelpGuides[] = [
         steps: [
             {
                 title: "Open Invoices Page",
-                description: "Navigate to the Invoices section from the sidebar."
+                description: "Navigate to the Invoices section from the sidebar.",
             },
             {
                 title: "Click Create Invoice",
-                description: "Click the Create Invoice button to open the invoice form."
+                description: "Click the Create Invoice button to open the invoice form.",
             },
             {
                 title: "Select Client",
-                description: "Choose the client you want to bill."
+                description: "Choose the client you want to bill.",
             },
             {
                 title: "Add Services",
-                description: "Add services, quantity, and price for the invoice."
+                description: "Add services, quantity, and price for the invoice.",
             },
             {
                 title: "Save Invoice",
-                description: "Click Save to generate the invoice."
-            }
-        ]
+                description: "Click Save to generate the invoice.",
+            },
+        ],
     },
     {
         id: "clients",
@@ -130,21 +134,21 @@ export const helpGuides: HelpGuides[] = [
         steps: [
             {
                 title: "Open Clients Page",
-                description: "Go to the Clients section from the sidebar."
+                description: "Go to the Clients section from the sidebar.",
             },
             {
                 title: "Add Client",
-                description: "Click Add Client to create a new client."
+                description: "Click Add Client to create a new client.",
             },
             {
                 title: "Enter Client Details",
-                description: "Provide client name, contact details, and address."
+                description: "Provide client name, contact details, and address.",
             },
             {
                 title: "Save Client",
-                description: "Click Save to store the client information."
-            }
-        ]
+                description: "Click Save to store the client information.",
+            },
+        ],
     },
     {
         id: "services",
@@ -153,21 +157,21 @@ export const helpGuides: HelpGuides[] = [
         steps: [
             {
                 title: "Open Services Page",
-                description: "Navigate to the Services section."
+                description: "Navigate to the Services section.",
             },
             {
                 title: "Click Add Service",
-                description: "Click Add Service to create a new service."
+                description: "Click Add Service to create a new service.",
             },
             {
                 title: "Enter Service Details",
-                description: "Provide service name, description, and price."
+                description: "Provide service name, description, and price.",
             },
             {
                 title: "Save Service",
-                description: "Save the service for future invoices."
-            }
-        ]
+                description: "Save the service for future invoices.",
+            },
+        ],
     },
     {
         id: "reports",
@@ -176,101 +180,437 @@ export const helpGuides: HelpGuides[] = [
         steps: [
             {
                 title: "Open Reports Page",
-                description: "Navigate to the Reports section."
+                description: "Navigate to the Reports section.",
             },
             {
                 title: "Select Report Type",
-                description: "Choose the report you want to view."
+                description: "Choose the report you want to view.",
             },
             {
                 title: "Filter Data",
-                description: "Apply filters like date range or client."
+                description: "Apply filters like date range or client.",
             },
             {
                 title: "Analyze Results",
-                description: "View charts and statistics to understand your business performance."
-            }
-        ]
-    }
+                description: "View charts and statistics to understand your business performance.",
+            },
+        ],
+    },
 ];
 
 export const faqs: FAQ[] = [
     {
         question: "How do I create an invoice?",
-        answer: "Go to the Invoices page and click 'Create Invoice'. Select a client, add services, and save the invoice."
+        answer: "Go to the Invoices page and click 'Create Invoice'. Select a client, add services, and save the invoice.",
     },
     {
         question: "Can I edit an invoice after saving it?",
-        answer: "Yes. Open the invoice and click the edit option to modify the details before sending it to the client."
+        answer: "Yes. Open the invoice and click the edit option to modify the details before sending it to the client.",
     },
     {
         question: "Can I delete an invoice?",
-        answer: "Yes. You can delete invoices from the invoice list page. Deleted invoices cannot be recovered."
+        answer: "Yes. You can delete invoices from the invoice list page. Deleted invoices cannot be recovered.",
     },
     {
         question: "How do I add a new client?",
-        answer: "Navigate to the Clients page and click 'Add Client'. Enter the client details and save."
+        answer: "Navigate to the Clients page and click 'Add Client'. Enter the client details and save.",
     },
     {
         question: "How do I add services for billing?",
-        answer: "Go to the Services page and click 'Add Service'. Enter the service name and price."
+        answer: "Go to the Services page and click 'Add Service'. Enter the service name and price.",
     },
     {
         question: "Can I edit or remove a service?",
-        answer: "Yes. Services can be edited or deleted from the Services page."
+        answer: "Yes. Services can be edited or deleted from the Services page.",
     },
     {
         question: "How can I download an invoice?",
-        answer: "Open the invoice and click the download option to export it as a PDF."
+        answer: "Open the invoice and click the download option to export it as a PDF.",
     },
     {
         question: "Can I send invoices to clients by email?",
-        answer: "Yes. After creating an invoice you can share or send it directly to your client."
+        answer: "Yes. After creating an invoice you can share or send it directly to your client.",
     },
     {
         question: "How do I track paid and unpaid invoices?",
-        answer: "Invoice status shows whether an invoice is paid, pending, or overdue."
+        answer: "Invoice status shows whether an invoice is paid, pending, or overdue.",
     },
     {
         question: "Can I generate reports?",
-        answer: "Yes. The Reports page provides insights about revenue, invoices, and client activity."
+        answer: "Yes. The Reports page provides insights about revenue, invoices, and client activity.",
     },
     {
         question: "Can I edit company details?",
-        answer: "Yes. Go to Settings to update company name, address, and contact information."
+        answer: "Yes. Go to Settings to update company name, address, and contact information.",
     },
     {
         question: "Is my billing data secure?",
-        answer: "Yes. All billing data is stored securely and only accessible to authorized users."
+        answer: "Yes. All billing data is stored securely and only accessible to authorized users.",
     },
     {
         question: "Can I customize invoice details?",
-        answer: "Yes. You can customize invoice items, descriptions, quantities, and prices."
+        answer: "Yes. You can customize invoice items, descriptions, quantities, and prices.",
     },
     {
         question: "How do I contact support?",
-        answer: "You can contact support using the contact form on the Support page."
+        answer: "You can contact support using the contact form on the Support page.",
     },
     {
         question: "What should I do if I find a bug?",
-        answer: "Please report the issue through the support form so our team can investigate and resolve it."
-    }
+        answer: "Please report the issue through the support form so our team can investigate and resolve it.",
+    },
 ];
 
 export const invoiceStatusColor: Record<InvoiceStatus, string> = {
     Draft: "bg-gray-500 text-white",
     Paid: "bg-emerald-500 text-white",
+    Unpaid:"bg-amber-500 text-white",
     Partial: "bg-orange-500 text-white",
     Overdue: "bg-purple-500 text-white",
-    Cancelled: "bg-red-500 text-white"
+    Cancelled: "bg-red-500 text-white",
 };
-export const paymentOptions: { id: string, value: PaymentMode }[] = [
+export const paymentOptions: { id: string; value: PaymentMode }[] = [
     { id: "Cash", value: "Cash" },
     { id: "UPI", value: "UPI" },
     { id: "BankTransfer", value: "BankTransfer" },
     { id: "Card", value: "Card" },
-    { id: "Cheque", value: "Cheque" }
-]
+    { id: "Cheque", value: "Cheque" },
+];
 
 export const BASE_URL: string = "http://localhost:5000";
 export const BASE_IMAGE_URL: string = BASE_URL + "/uploads/";
+
+export const FONT_FAMILIES: { id: string; value: string }[] = [
+    { id: "Arial", value: "Arial, Helvetica, sans-serif" },
+    { id: "Times New Roman", value: '"Times New Roman", Times, serif' },
+    { id: "Georgia", value: "Georgia, serif" },
+    { id: "Verdana", value: "Verdana, Geneva, sans-serif" },
+    { id: "Tahoma", value: "Tahoma, Geneva, sans-serif" },
+    { id: "Trebuchet", value: '"Trebuchet MS", Helvetica, sans-serif' },
+    { id: "Courier New", value: '"Courier New", Courier, monospace' },
+    { id: "Lucida Console", value: '"Lucida Console", Monaco, monospace' },
+    { id: "Lucida Sans Unicode", value: '"Lucida Sans Unicode", "Lucida Grande", sans-serif' },
+    { id: "Palatino Linotype", value: '"Palatino Linotype", "Book Antiqua", Palatino, serif' },
+    { id: "Segoe UI", value: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif' },
+    { id: "System UI", value: 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' },
+];
+
+export const FONT_FAMILIES_OPTIONS: { id: string; value: string }[] = [
+    { id: "Arial", value: "Arial" },
+    { id: "Times New Roman", value: "Times New Roman" },
+    { id: "Georgia", value: "Georgia" },
+    { id: "Verdana", value: "Verdana" },
+    { id: "Tahoma", value: "Tahoma" },
+    { id: "Trebuchet", value: "Trebuchet" },
+    { id: "Courier New", value: "Courier New" },
+    { id: "Lucida Console", value: "Lucida Console" },
+    { id: "Lucida Sans Unicode", value: "Lucida Sans Unicode" },
+    { id: "Palatino Linotype", value: "Palatino Linotype" },
+    { id: "Segoe UI", value: "Segoe UI" },
+    { id: "System UI", value: "System UI" },
+];
+
+export const clientPreview: ClientData = {
+    id: "18fa1550-c712-4bec-a69e-08d9b177adcc",
+    name: "Sneha Patil",
+    phone: "9876543210",
+    email: "sneha.patil@test.com",
+    pan: "ASDFG1122H",
+    gstin: "27ASDFG1122H1Z1",
+    address: "No. 78\nURS Road\nMysuru, Karnataka - 570006",
+    notes: "Monthly billing",
+    status: "Active",
+};
+
+export const singlePagePreview: InvoiceData = {
+    id: "3f9b463e-dc4a-4991-8dfb-e8990b3d8b52",
+    number: "INV-0022",
+    date: new Date(),
+    dueDate: new Date(),
+    clientId: "18fa1550-c712-4bec-a69e-08d9b177adcc",
+    items: [
+        {
+            id: "9291f6da-87ec-4daa-9f2f-c031ca1f5f45",
+            serviceName: "GST Filing",
+            description: "Monthly GST return filing\nIncludes GSTR-1 and GSTR-3B",
+            quantity: 1,
+            price: 15000,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 15000,
+            sgst: 5,
+            cgst: 5,
+            igst: 0,
+            taxAmt: 1500,
+            total: 16500,
+        },
+        {
+            id: "cb4e3f15-1dfa-406b-bf3f-3b08e9eca7e7",
+            serviceName: "Income Tax Return",
+            description: "ITR filing for individuals and businesses\nIncludes computation and verification",
+            quantity: 1,
+            price: 1200,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 1200,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 1200,
+        },
+        {
+            id: "99edbf6e-f5b7-4e6a-86af-678a971204eb",
+            serviceName: "Company Audit",
+            description: "Statutory audit services\nBalance sheet and compliance verification",
+            quantity: 1,
+            price: 8000,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 8000,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 8000,
+        },
+        {
+            id: "252050cd-1e0d-44b0-9f64-4a255d1bbdb4",
+            serviceName: "GST Registration",
+            description: "New GST registration\nIncludes documentation and filing",
+            quantity: 1,
+            price: 2500,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 2500,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 2500,
+        },
+        {
+            id: "69e2e97e-1f4f-4a57-9486-9380dfd30f75",
+            serviceName: "TDS Filing",
+            description: "Quarterly TDS return filing\nIncludes Form 24Q / 26Q",
+            quantity: 1,
+            price: 2000,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 2000,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 2000,
+        },
+    ],
+    taxableAmt: 28700,
+    sgst: 750,
+    cgst: 750,
+    igst: 0,
+    total: 30200,
+    payments: [],
+    amountPaid: 0,
+    balance: 30200,
+    status: "Partial",
+};
+
+export const multiPagePreview: InvoiceData = {
+    id: "8c107762-b70c-4109-9278-d3ca8d79c146",
+    number: "INV-0002",
+    date: new Date(),
+    dueDate: new Date(),
+    clientId: "18fa1550-c712-4bec-a69e-08d9b177adcc",
+    items: [
+        {
+            id: "d2e2a481-54a6-42e8-8734-5b2d5a0512c8",
+            serviceName: "GST Filing",
+            description: "Monthly GST return filing\nIncludes GSTR-1 and GSTR-3B",
+            quantity: 1,
+            price: 15000,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 15000,
+            sgst: 5,
+            cgst: 5,
+            igst: 0,
+            taxAmt: 1500,
+            total: 16500,
+        },
+        {
+            id: "209f9e0e-11e0-4036-902c-f091e6f5484f",
+            serviceName: "Income Tax Return",
+            description: "ITR filing for individuals and businesses\nIncludes computation and verification",
+            quantity: 1,
+            price: 1200,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 1200,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 1200,
+        },
+        {
+            id: "fc00a39b-1562-4acd-b351-4db14403c796",
+            serviceName: "Company Audit",
+            description: "Statutory audit services\nBalance sheet and compliance verification",
+            quantity: 1,
+            price: 8000,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 8000,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 8000,
+        },
+        {
+            id: "32a4f163-068e-4b9e-adfd-ebe6bb12fb04",
+            serviceName: "GST Registration",
+            description: "New GST registration\nIncludes documentation and filing",
+            quantity: 1,
+            price: 2500,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 2500,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 2500,
+        },
+        {
+            id: "7db46e33-17c8-48b6-929e-b1fcfda56d41",
+            serviceName: "TDS Filing",
+            description: "Quarterly TDS return filing\nIncludes Form 24Q / 26Q",
+            quantity: 1,
+            price: 2000,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 2000,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 2000,
+        },
+        {
+            id: "88394b74-611c-4f32-8fc6-0f093910d7c0",
+            serviceName: "GST Filing",
+            description: "Monthly GST return filing\nIncludes GSTR-1 and GSTR-3B",
+            quantity: 1,
+            price: 15000,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 15000,
+            sgst: 5,
+            cgst: 5,
+            igst: 0,
+            taxAmt: 1500,
+            total: 16500,
+        },
+        {
+            id: "2832b1f2-c671-42c2-9d65-09ed98a531a1",
+            serviceName: "Income Tax Return",
+            description: "ITR filing for individuals and businesses\nIncludes computation and verification",
+            quantity: 1,
+            price: 1200,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 1200,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 1200,
+        },
+        {
+            id: "847d2e7a-cb11-4b8a-8284-987b146c39db",
+            serviceName: "GST Registration",
+            description: "New GST registration\nIncludes documentation and filing",
+            quantity: 1,
+            price: 2500,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 2500,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 2500,
+        },
+        {
+            id: "cd38ed3f-64ac-4bfd-9258-a08bb2c95f0d",
+            serviceName: "TDS Filing",
+            description: "Quarterly TDS return filing\nIncludes Form 24Q / 26Q",
+            quantity: 1,
+            price: 2000,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 2000,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 2000,
+        },
+        {
+            id: "3830c75e-f872-404f-9a5a-2fbcb0b3d0aa",
+            serviceName: "Income Tax Return",
+            description: "ITR filing for individuals and businesses\nIncludes computation and verification",
+            quantity: 1,
+            price: 1200,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 1200,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 1200,
+        },
+        {
+            id: "3cfc9016-e505-45ec-bb4c-42b892c4b26b",
+            serviceName: "GST Registration",
+            description: "New GST registration\nIncludes documentation and filing",
+            quantity: 1,
+            price: 2500,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 2500,
+            sgst: 0,
+            cgst: 0,
+            igst: 0,
+            taxAmt: 0,
+            total: 2500,
+        },
+        {
+            id: "0cc61309-3ac1-432b-9fb7-149be556d12c",
+            serviceName: "GST Filing",
+            description: "Monthly GST return filing\nIncludes GSTR-1 and GSTR-3B",
+            quantity: 1,
+            price: 15000,
+            discountType: "PERCENT",
+            discount: 0,
+            taxableAmt: 15000,
+            sgst: 5,
+            cgst: 5,
+            igst: 0,
+            taxAmt: 1500,
+            total: 16500,
+        },
+    ],
+    taxableAmt: 68100,
+    sgst: 2250,
+    cgst: 2250,
+    igst: 0,
+    total: 72600,
+    payments: [],
+    amountPaid: 0,
+    balance: 72600,
+    status: "Partial",
+};
