@@ -1,12 +1,20 @@
 {
-  "name": "electron-app",
-  "main": "main.js",
-  "type": "commonjs",
-  "scripts": {
-    "dev": "electron ."
-  },
-  "dependencies": {
-    "electron": "^41.0.3",
-    "wait-on": "^9.0.4"
-  }
+    "name": "electron-app",
+    "main": "main.js",
+    "type": "commonjs",
+    "scripts": {
+        "dev": "electron ."
+    },
+    "dependencies": {
+        "@types/tailwindcss": "^3.0.11",
+        "electron": "^41.0.3",
+        "remixicon": "^4.9.1",
+        "wait-on": "^9.0.4"
+    },
+    "devDependencies": {
+        "@tailwindcss/postcss": "^4.2.1",
+        "autoprefixer": "^10.5.0",
+        "postcss": "^8.5.10",
+        "tailwindcss": "^4.2.2"
+    }
 }

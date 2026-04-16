@@ -6,7 +6,7 @@ import { DataProvider } from "./context/dataContext.tsx";
 import { LoaderProvider } from "./hooks/useLoader.tsx";
 import { ToastProvider } from "./hooks/useToast.tsx";
 import "./index.css";
-import "./remixicon/remixicon.css";
+import "../../node_modules/remixicon/fonts/remixicon.css";
 import "./utils/chartConfig";
 createRoot(document.getElementById("root")!).render(
     <>

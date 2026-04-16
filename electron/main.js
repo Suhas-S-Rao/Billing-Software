@@ -92,6 +92,7 @@ function createWindow() {
         applyZoom();
     });
     mainWindow.webContents.openDevTools();
+    // blockDevTools(approvalWindow);
 }
 
 function PrintDialogOpen() {

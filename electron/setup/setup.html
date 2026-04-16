@@ -3,9 +3,9 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Installer Pro • DEYAKA</title>
-        <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
-        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://localhost:5000; connect-src 'self' http://localhost:* https:;" />
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link rel="stylesheet" href="../../node_modules/remixicon/fonts/remixicon.css" />
+        <script src="../tailwind.js"></script>
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: http://localhost:5000; connect-src 'self' http://localhost:* https:;" />
     </head>
 
     <body class="bg-[#f8fafc] font-sans antialiased text-slate-900 select-none" spellcheck="false">
@@ -231,7 +231,7 @@
                                     </div>
                                 </div>
                                 <label class="flex items-center space-x-3 cursor-pointer mt-4">
-                                    <input type="checkbox" id="termsCheckBox" class="w-5 h-5 rounded accent-indigo-600 cursor-pointer" onchange="onAgreeTerms(event.target.checked)" />
+                                    <input type="checkbox" id="termsCheckBox" class="w-5 h-5 rounded accent-indigo-600 cursor-pointer"/>
                                     <span class="font-semibold text-slate-700">I agree to the terms and conditions</span>
                                 </label>
                             </div>
@@ -240,7 +240,7 @@
                                     <i class="ri-key-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></i>
                                     <div class="relative w-full font-mono text-mb tracking-wider">
                                         <div class="absolute inset-0 pl-16 pr-4 py-4 text-slate-300 pointer-events-none tracking-[0.75rem]"><span id="licenceSpaceText" class="invisible"></span><span id="licencePlaceholder"></span></div>
-                                        <input type="text" id="licenceInput" oninput="onLicenceInput(event.target.value)" class="relative w-full pl-16 pr-4 py-4 bg-transparent border border-slate-200 rounded-lg focus:border-indigo-500 outline-none text-slate-900 tracking-[0.75rem]" />
+                                        <input type="text" id="licenceInput"  class="relative w-full pl-16 pr-4 py-4 bg-transparent border border-slate-200 rounded-lg focus:border-indigo-500 outline-none text-slate-900 tracking-[0.75rem]" />
                                     </div>
                                 </div>
                                 <div id="licenceError" class="hidden group relative mt-6 flex animate-in fade-in slide-in-from-top-2 duration-300 items-start gap-4 overflow-hidden rounded-xl border border-red-100 bg-white p-4 shadow-lg shadow-red-50/50">
@@ -252,7 +252,7 @@
                                         <h3 class="text-sm font-bold tracking-tight text-red-900">Invalid Licence Key</h3>
                                         <p class="text-xs leading-relaxed text-red-600/80">The key provided doesn't match our records. Please check your 16-character code and try again.</p>
                                     </div>
-                                    <button class="ml-auto text-red-300 hover:text-red-500 transition-colors cursor-pointer" onclick="closeError()">
+                                    <button id="closeErrorBtn" class="ml-auto text-red-300 hover:text-red-500 transition-colors cursor-pointer">
                                         <i class="ri-close-line text-lg"></i>
                                     </button>
                                 </div>
@@ -278,18 +278,18 @@
                                             </div>
                                         </div>
                                         <div class="flex flex-col gap-2">
-                                            <label id="databaseSetup-existing" class="hidden items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer transition">
-                                                <input id="databaseSetupInput-existing" type="radio" name="dbChoice" onchange="onDatabaseSetupChange('existing')" />
+                                            <div id="databaseSetup-existing" class="hidden items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer transition">
+                                                <input id="databaseSetupInput-existing" type="radio"/>
                                                 <span class="text-sm text-slate-700">Use Existing Database</span>
-                                            </label>
-                                            <label id="databaseSetup-upload" class="flex items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer transition">
-                                                <input id="databaseSetupInput-upload" type="radio" name="dbChoice" onchange="onDatabaseSetupChange('upload')" />
+                                            </div>
+                                            <div id="databaseSetup-upload" class="flex items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer transition">
+                                                <input id="databaseSetupInput-upload" type="radio">
                                                 <span class="text-sm text-slate-700">Restore from Backup</span>
-                                            </label>
-                                            <label id="databaseSetup-new" class="flex items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer transition">
-                                                <input id="databaseSetupInput-new" type="radio" name="dbChoice" onchange="onDatabaseSetupChange('new')" />
+                                            </div>
+                                            <div id="databaseSetup-new" class="flex items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer transition">
+                                                <input id="databaseSetupInput-new" type="radio"/>
                                                 <span class="text-sm text-slate-700">Create New Database</span>
-                                            </label>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -301,7 +301,7 @@
                                 <div id="invoiceFormatContainer">
                                     <div class="flex items-center space-x-4 p-4 bg-indigo-50 rounded-lg mb-3">
                                         <span class="text-sm font-bold text-indigo-700 uppercase">Prefix:</span>
-                                        <input id="invoicePrefixInput" type="text" placeholder="E.g. INV" oninput="onInvoicePrefixInput(event.target.value)" class="w-36 px-3 py-1.5 bg-white border-2 border-indigo-200 rounded-lg focus:border-indigo-500 outline-none font-bold tracking-widest text-indigo-600 font-mono" />
+                                        <input id="invoicePrefixInput" type="text" placeholder="E.g. INV" class="w-36 px-3 py-1.5 bg-white border-2 border-indigo-200 rounded-lg focus:border-indigo-500 outline-none font-bold tracking-widest text-indigo-600 font-mono" />
                                     </div>
                                     <div class="border border-slate-200 rounded-lg shadow-sm">
                                         <table class="w-full text-left text-sm">
@@ -314,7 +314,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody class="divide-y divide-slate-100">
-                                                <tr id="invoiceFormat-SEQ" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('SEQ')">
+                                                <tr id="invoiceFormat-row-SEQ" class="cursor-pointer transition-colors hover:bg-slate-50">
                                                     <td class="px-5 py-4">
                                                         <input id="invoiceFormat-SEQ-checkbox" type="radio" />
                                                     </td>
@@ -322,7 +322,7 @@
                                                     <td id="invoiceFormat-SEQ-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
                                                     <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">No Reset</td>
                                                 </tr>
-                                                <tr id="invoiceFormat-YEAR" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('YEAR')">
+                                                <tr id="invoiceFormat-row-YEAR" class="cursor-pointer transition-colors hover:bg-slate-50">
                                                     <td class="px-5 py-4">
                                                         <input id="invoiceFormat-YEAR-checkbox" type="radio" />
                                                     </td>
@@ -330,7 +330,7 @@
                                                     <td id="invoiceFormat-YEAR-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
                                                     <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">Yearly (Jan 1)</td>
                                                 </tr>
-                                                <tr id="invoiceFormat-FY" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('FY')">
+                                                <tr id="invoiceFormat-row-FY" class="cursor-pointer transition-colors hover:bg-slate-50">
                                                     <td class="px-5 py-4">
                                                         <input id="invoiceFormat-FY-checkbox" type="radio" />
                                                     </td>
@@ -338,7 +338,7 @@
                                                     <td id="invoiceFormat-FY-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
                                                     <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">Yearly (Apr 1)</td>
                                                 </tr>
-                                                <tr id="invoiceFormat-MY" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('MY')">
+                                                <tr id="invoiceFormat-row-MY" class="cursor-pointer transition-colors hover:bg-slate-50">
                                                     <td class="px-5 py-4">
                                                         <input id="invoiceFormat-MY-checkbox" type="radio" />
                                                     </td>
@@ -346,7 +346,7 @@
                                                     <td id="invoiceFormat-MY-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
                                                     <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">Monthly</td>
                                                 </tr>
-                                                <tr id="invoiceFormat-DATE" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('DATE')">
+                                                <tr id="invoiceFormat-row-DATE" class="cursor-pointer transition-colors hover:bg-slate-50">
                                                     <td class="px-5 py-4">
                                                         <input id="invoiceFormat-DATE-checkbox" type="radio" />
                                                     </td>
@@ -354,7 +354,7 @@
                                                     <td id="invoiceFormat-DATE-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
                                                     <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">Daily</td>
                                                 </tr>
-                                                <tr id="invoiceFormat-FYM" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('FYM')">
+                                                <tr id="invoiceFormat-row-FYM" class="cursor-pointer transition-colors hover:bg-slate-50">
                                                     <td class="px-5 py-4">
                                                         <input id="invoiceFormat-FYM-checkbox" type="radio" />
                                                     </td>
@@ -362,7 +362,7 @@
                                                     <td id="invoiceFormat-FYM-Example" class="px-5 py-4 text-indigo-600 font-mono font-bold whitespace-nowrap"></td>
                                                     <td class="px-5 py-4 text-right text-slate-400 whitespace-nowrap">Daily</td>
                                                 </tr>
-                                                <tr id="invoiceFormat-UUID" class="cursor-pointer transition-colors hover:bg-slate-50" onclick="onInvoiceFormatClick('UUID')">
+                                                <tr id="invoiceFormat-row-UUID" class="cursor-pointer transition-colors hover:bg-slate-50">
                                                     <td class="px-5 py-4">
                                                         <input id="invoiceFormat-UUID-checkbox" type="radio" />
                                                     </td>
@@ -378,21 +378,21 @@
                             <div id="step-6" class="w-full hidden flex-col gap-3">
                                 <label class="text-sm font-semibold text-slate-700 uppercase tracking-wide"> Optional </label>
                                 <div class="space-y-1">
-                                    <input id="usernameInput" type="text" placeholder="Username" oninput="onUsernameInput(event.target.value)" class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition" />
+                                    <input id="usernameInput" type="text" placeholder="Username" class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition" />
                                     <p id="usernameErrorMsg" class="hidden text-xs text-red-500 ml-1"></p>
                                 </div>
                                 <div class="relative space-y-1">
-                                    <input id="newPasswordInput" type="password" placeholder="New Password" oninput="onPasswordInput(event.target.value)" class="w-full px-5 py-4 pr-12 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition" />
-                                    <i class="ri-eye-line absolute top-4 right-4 cursor-pointer text-lg text-slate-400 hover:text-emerald-500" onclick="onShowPasswordChange('newPasswordInput')"></i>
+                                    <input id="newPasswordInput" type="password" placeholder="New Password" class="w-full px-5 py-4 pr-12 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition" />
+                                    <i id="toggleNewPassword" class="ri-eye-line absolute top-4 right-4 cursor-pointer text-lg text-slate-400 hover:text-emerald-500"></i>
                                     <p id="passwordErrorMsg" class="hidden text-xs text-red-500 ml-1"></p>
                                 </div>
                                 <div class="relative space-y-1">
-                                    <input id="confirmPasswordInput" type="password" placeholder="Confirm Password" oninput="onConfirmPasswordInput(event.target.value)" class="w-full px-5 py-4 pr-12 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition" />
-                                    <i class="ri-eye-line absolute top-4 right-4 cursor-pointer text-lg text-slate-400 hover:text-emerald-500" onclick="onShowPasswordChange('confirmPasswordInput')"></i>
+                                    <input id="confirmPasswordInput" type="password" placeholder="Confirm Password" class="w-full px-5 py-4 pr-12 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition" />
+                                    <i id="toggleConfirmPassword" class="ri-eye-line absolute top-4 right-4 cursor-pointer text-lg text-slate-400 hover:text-emerald-500" ></i>
                                     <p id="confirmPasswordErrorMsg" class="hidden text-xs text-red-500 ml-1"></p>
                                 </div>
                                 <div class="flex items-center gap-3 px-2">
-                                    <input id="rememberUsername" type="checkbox" class="w-5 h-5 rounded-md border border-slate-300 accent-emerald-600 cursor-pointer" onchange="onRememberUsernameChange(event.target.checked)" />
+                                    <input id="rememberUsername" type="checkbox" class="w-5 h-5 rounded-md border border-slate-300 accent-emerald-600 cursor-pointer" />
                                     <label for="rememberUsername" class="text-sm font-medium text-slate-700 cursor-pointer">Remember username on this device</label>
                                 </div>
                                 <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 flex flex-col items-start gap-2">
@@ -411,11 +411,11 @@
                         </div>
                     </div>
                     <div id="stepFooter" class="max-h-max p-5 bg-white border-t border-slate-100 flex justify-between items-center">
-                        <button id="stepBackBtn" onclick="handleBack()" class="group flex items-center space-x-2 px-6 py-3 rounded-lg font-bold transition-all cursor-pointer">
+                        <button id="stepBackBtn" class="group flex items-center space-x-2 px-6 py-3 rounded-lg font-bold transition-all cursor-pointer">
                             <i class="ri-arrow-left-s-line text-xl group-hover:-translate-x-1 transition-transform"></i>
                             <span>Back</span>
                         </button>
-                        <button id="stepNextBtn" onclick="handleNext()" class="flex items-center space-x-3 px-10 py-4 rounded-lg font-bold text-white transition-all transform group cursor-pointer active:scale-95 shadow-xl disabled:bg-gray-500 disabled:pointer-events-none">
+                        <button id="stepNextBtn" class="flex items-center space-x-3 px-10 py-4 rounded-lg font-bold text-white transition-all transform group cursor-pointer active:scale-95 shadow-xl disabled:bg-gray-500 disabled:pointer-events-none">
                             <span id="stepNextBtnText">Continue</span>
                             <i id="stepNextBtnIcon" class="ri-arrow-right-s-line text-xl group-hover:-translate-x-1 transition-transform"></i>
                         </button>

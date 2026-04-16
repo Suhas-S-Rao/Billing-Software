@@ -243,10 +243,10 @@ function onInvoicePrefixInput(val) {
 function onInvoiceFormatClick(code) {
     updateField("invoiceFormat", code);
     Object.keys(invoiceFormatExample).forEach((key) => {
-        document.getElementById("invoiceFormat-" + key).classList.remove("bg-indigo-50/70");
+        document.getElementById("invoiceFormat-row-" + key).classList.remove("bg-indigo-50/70");
         document.getElementById("invoiceFormat-" + key + "-checkbox").checked = false;
     });
-    document.getElementById("invoiceFormat-" + code).classList.add("bg-indigo-50/70");
+    document.getElementById("invoiceFormat-row-" + code).classList.add("bg-indigo-50/70");
     document.getElementById("invoiceFormat-" + code + "-checkbox").checked = true;
 }
 function updateInvoiceFormatExample(code) {
@@ -283,7 +283,8 @@ function updateErrors() {
     applyErrorStyles(conPassInput, conPassErrorMsg, getErrors().confirmPassword);
 }
 function onShowPasswordChange(id) {
-    document.getElementById(id).type = "text";
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
 }
 function onRememberUsernameChange(val) {
     updateField("rememberUsername", val);
@@ -441,7 +442,7 @@ function renderFooter() {
         nextBtn.classList.add("bg-indigo-600", "hover:bg-indigo-700");
         nextBtn.classList.remove("bg-emerald-500", "hover:bg-emerald-600");
     }
-    const disabled = (currentStep === 2 && !formData.agreedToTerms) || (currentStep === 3 && formData.licence.length < 16) || (currentStep === 4 && formData.dbChoice === "") || (currentStep === 5 && !isInvoiceLocked() && !formData.invoiceFormat) || ((currentStep === 6 && (getErrors().username !== "" || getErrors().password) !== ""  || getErrors().confirmPassword !== ""));
+    const disabled = (currentStep === 2 && !formData.agreedToTerms) || (currentStep === 3 && formData.licence.length < 16) || (currentStep === 4 && formData.dbChoice === "") || (currentStep === 5 && !isInvoiceLocked() && !formData.invoiceFormat) || (currentStep === 6 && (getErrors().username !== "" || getErrors().password !== "" || getErrors().confirmPassword !== ""));
     nextBtn.disabled = disabled;
     const backBtnText = document.getElementById("stepNextBtnText");
     backBtnText.innerText = currentStep === 7 ? "Finish & Launch" : "Continue";
@@ -463,3 +464,79 @@ function updateProgressbar() {
     progressPerEle.innerText = value + "%";
 }
 loadData();
+
+document.addEventListener("DOMContentLoaded", () => {
+    // =============================
+    // CLICK EVENTS (delegation)
+    // =============================
+    document.addEventListener("click", (e) => {
+        // NEXT BUTTON (works even if clicking child)
+        if (e.target.closest("#stepNextBtn")) return handleNext();
+
+        // BACK BUTTON
+        if (e.target.closest("#stepBackBtn")) return handleBack();
+
+        // CLOSE ERROR
+        if (e.target.closest("#closeErrorBtn")) return closeError();
+
+        // INVOICE FORMAT ROW
+        const row = e.target.closest("[id^='invoiceFormat-row-']");
+        if (row) return onInvoiceFormatClick(row.id.replace("invoiceFormat-row-", ""));
+
+        // DB SETUP
+        const db = e.target.closest("[id^='databaseSetup-']");
+        if (db && !db.id.includes("Input")) return onDatabaseSetupChange(db.id.replace("databaseSetup-", ""));
+
+        // PASSWORD TOGGLE
+        if (e.target.closest("#toggleNewPassword")) return onShowPasswordChange("newPasswordInput");
+        if (e.target.closest("#toggleConfirmPassword")) return onShowPasswordChange("confirmPasswordInput");
+    });
+
+    // =============================
+    // INPUT EVENTS
+    // =============================
+    document.addEventListener("input", (e) => {
+        const target = e.target;
+        const id = target.id;
+        if (!id) return;
+        switch (id) {
+            case "licenceInput":
+                onLicenceInput(target.value);
+                break;
+
+            case "invoicePrefixInput":
+                onInvoicePrefixInput(target.value);
+                break;
+
+            case "usernameInput":
+                onUsernameInput(target.value);
+                break;
+
+            case "newPasswordInput":
+                onPasswordInput(target.value);
+                break;
+
+            case "confirmPasswordInput":
+                onConfirmPasswordInput(target.value);
+                break;
+        }
+    });
+
+    // =============================
+    // CHANGE EVENTS
+    // =============================
+    document.addEventListener("change", (e) => {
+        const target = e.target;
+        const id = target.id;
+        if (!id) return;
+        switch (id) {
+            case "termsCheckBox":
+                onAgreeTerms(e.target.checked);
+                return;
+
+            case "rememberUsername":
+                onRememberUsernameChange(e.target.checked);
+                return;
+        }
+    });
+});

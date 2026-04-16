@@ -10,6 +10,10 @@ async function getData() {
 function onInput() {
     document.getElementById("loginError").classList.add("invisible");
 }
+function onShowPasswordChange(id) {
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+}
 async function onLoginClick() {
     if (document.getElementById("username").value === appData.username && document.getElementById("password").value === appData.password) {
         await window.electronAPI.app.loginSuccess();
@@ -106,3 +110,72 @@ function onKeyDown(screen, key) {
     }
 }
 getData();
+
+document.addEventListener("DOMContentLoaded", () => {
+    // =============================
+    // CLICK EVENTS (delegation)
+    // =============================
+    document.addEventListener("click", (e) => {
+        // Login
+        if (e.target.closest("#loginBtn")) return onLoginClick();
+
+        // Forgot password
+        if (e.target.closest("#forgotPasswordBtn")) return onForgotPasswordClick();
+
+        // Verify licence
+        if (e.target.closest("#verifyLicenceBtn")) return onVerifyLicenceClick();
+
+        // Back to login (both places)
+        if (e.target.closest("#backToLoginBtn")) return showLoginScreen();
+
+        // Reset save
+        if (e.target.closest("#resetSaveBtn")) return onResetSaveClick();
+
+        // Toggle password
+        if (e.target.closest("#togglePassword")) return onShowPasswordChange("password");
+        if (e.target.closest("#toggleNewPassword")) return onShowPasswordChange("newPassword");
+        if (e.target.closest("#toggleConfirmPassword")) return onShowPasswordChange("confirmPassword");
+    });
+    // =============================
+    // INPUT EVENTS
+    // =============================
+    document.addEventListener("input", (e) => {
+        const target = e.target;
+        const id = target.id;
+
+        if (!id) return;
+
+        switch (id) {
+            case "username":
+            case "password":
+                return onInput();
+
+            case "licenceInput":
+                return onLicenceInput(target.value);
+
+            case "resetUsername":
+            case "newPassword":
+            case "confirmPassword":
+                return onCredentialInput();
+        }
+    });
+
+    // =============================
+    // CHANGE EVENTS
+    // =============================
+    document.addEventListener("change", (e) => {
+        const id = e.target.id;
+        if (!id) return;
+        if (id === "rememberUsername") {
+            return onRememberUsernameChange(e.target.checked);
+        }
+    });
+
+    // =============================
+    // CHANGE EVENTS
+    // =============================
+    document.addEventListener("keydown", (e) => {
+        const screen = document.getElementById("loginScreen").classList.contains("hidden") === false ? "loginScreen" : document.getElementById("forgotScreen").classList.contains("hidden") === false ? "forgotScreen" : "resetScreen";
+        onKeyDown(screen, e.key);
+    });
+});
