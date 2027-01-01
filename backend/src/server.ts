@@ -27,7 +27,6 @@ async function startServer() {
     try {
         // ✅ Run overdue check FIRST
         await updateOverdueInvoicesOnce();
-
         // ✅ Backup (optional order — your choice)
         backupDatabase();
 
@@ -35,7 +34,6 @@ async function startServer() {
         app.listen(5000, () => {
             console.log("Server running on port 5000");
         });
-
     } catch (error) {
         console.error("❌ Failed to start server:", error);
     }

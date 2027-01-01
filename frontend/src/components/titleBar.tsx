@@ -3,6 +3,7 @@ import { useData } from "../context/dataContext";
 import ConfirmModal from "../modals/confirmation";
 import type { ConfirmModalProps } from "../types";
 import { defaultConfirmationModalData } from "../defaultValues";
+import favicon from "./../../../assets/Deyaka Favicon.svg";
 
 const TitleBar = () => {
     const { loadData } = useData();
@@ -33,7 +34,7 @@ const TitleBar = () => {
         <>
             <div id="title-bar" className="bg-emerald-600 text-white flex items-center justify-between px-4 py-2 select-none h-12" style={{ ["WebkitAppRegion" as any]: "drag" }}>
                 <div className="flex gap-5 items-center">
-                    <img alt="Logo" className="h-8 object-contain" src="./Deyaka Favicon.svg" style={{ filter: "invert(1)" }} />
+                    <img alt="Logo" className="h-8 object-contain" src={favicon} style={{ filter: "invert(1)" }} />
                     <span className="font-bold text-xl">Deyaka</span>
                 </div>
                 <div className="flex gap-2" style={{ ["WebkitAppRegion" as any]: "no-drag" }}>

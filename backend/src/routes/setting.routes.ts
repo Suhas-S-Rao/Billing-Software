@@ -7,6 +7,5 @@ router.get("/printSettings", settingController.getPrintSettings);
 router.put("/printSettings/:id", settingController.updatePrintSetting);
 router.get("/companySettings", settingController.getCompanySettings);
 router.put("/companySettings", settingController.updateCompanySetting);
-router.get("/backup/export", settingController.getBackup);
 
 export default router;

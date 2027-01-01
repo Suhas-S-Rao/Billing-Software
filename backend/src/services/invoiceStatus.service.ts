@@ -24,6 +24,5 @@ export const updateOverdueInvoicesOnce = async () => {
     });
 
     hasRunToday = true;
-
     console.log(`✅ Overdue updated: ${result.count} invoices`);
 };

@@ -1,7 +1,9 @@
 import prisma from "../db/prisma";
+import fs from "fs";
+import path from "path";
 
 export const getPrintSettings = async () => {
-        return prisma.invoiceSettings.findMany({
+    return prisma.invoiceSettings.findMany({
         select: {
             id: true,
             paperSize: true,
@@ -11,8 +13,8 @@ export const getPrintSettings = async () => {
             marginBottom: true,
             marginLeft: true,
             marginRight: true,
-            font:true,
-            billTitle:true,
+            font: true,
+            billTitle: true,
             showHeader: true,
             showAddress: true,
             showPhone: true,
